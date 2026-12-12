@@ -90,124 +90,375 @@
     } catch (_) { /* keep static fallback text */ }
   }
 
-  /* ---------- Hero: interactive dot field ---------- */
+  /* ---------- Hero: 3D geodesic polyhedron & multi-layer parallax ---------- */
   const hero = document.querySelector('.hero');
-  const canvas = document.querySelector('.hero__canvas');
-  if (hero && canvas && canvas.getContext) {
-    const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, dpr = 1, gap = 28;
-    let dots = new Float32Array(0);
-    let buf = new Float32Array(0);
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false, strength: 0 };
-    const ripples = [];
-    let running = false;
-    let visible = true;
-    let raf = 0;
-    const t0 = performance.now();
-    let rect = canvas.getBoundingClientRect();
+  const bgCanvas = document.querySelector('.hero__canvas');
+  const stageEl = document.querySelector('.hero__stage');
+  const stage3d = document.querySelector('.stage3d');
+  const coreCanvas = document.querySelector('.stage3d__canvas');
+  if (hero && bgCanvas && bgCanvas.getContext && coreCanvas && coreCanvas.getContext) {
+    const bgCtx = bgCanvas.getContext('2d');
+    const coreCtx = coreCanvas.getContext('2d');
+    const glowA = hero.querySelector('.hero__glow--a');
+    const glowB = hero.querySelector('.hero__glow--b');
+    const heroCopy = hero.querySelector('.hero__copy');
 
-    const resize = () => {
-      rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width;
-      h = rect.height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      gap = w < 640 ? 22 : 28;
-      const cols = Math.ceil(w / gap) + 1;
-      const rows = Math.ceil(h / gap) + 1;
-      const offX = (w - (cols - 1) * gap) / 2;
-      const offY = (h - (rows - 1) * gap) / 2;
-      dots = new Float32Array(cols * rows * 2);
-      buf = new Float32Array(cols * rows * 4);
-      let i = 0;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          dots[i++] = offX + c * gap;
-          dots[i++] = offY + r * gap;
+    // Build 1-frequency subdivided icosahedron (42 vertices, 120 edges)
+    const buildGeodesic = () => {
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const base = [
+        [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+        [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+        [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
+      ].map(([x, y, z]) => {
+        const l = Math.hypot(x, y, z);
+        return [x / l, y / l, z / l];
+      });
+      const faces = [
+        [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+        [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+        [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+        [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+      ];
+      const verts = base.slice();
+      const midCache = new Map();
+      const midpoint = (a, b) => {
+        const key = a < b ? `${a}:${b}` : `${b}:${a}`;
+        if (midCache.has(key)) return midCache.get(key);
+        const va = verts[a], vb = verts[b];
+        const mx = (va[0] + vb[0]) * 0.5;
+        const my = (va[1] + vb[1]) * 0.5;
+        const mz = (va[2] + vb[2]) * 0.5;
+        const len = Math.hypot(mx, my, mz);
+        const idx = verts.length;
+        verts.push([mx / len, my / len, mz / len]);
+        midCache.set(key, idx);
+        return idx;
+      };
+      const edgeSet = new Set();
+      const edges = [];
+      const addEdge = (a, b) => {
+        const key = a < b ? `${a}:${b}` : `${b}:${a}`;
+        if (!edgeSet.has(key)) {
+          edgeSet.add(key);
+          edges.push([a, b]);
+        }
+      };
+      for (const [a, b, c] of faces) {
+        const ab = midpoint(a, b);
+        const bc = midpoint(b, c);
+        const ca = midpoint(c, a);
+        const tris = [[a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]];
+        for (const [t0, t1, t2] of tris) {
+          addEdge(t0, t1);
+          addEdge(t1, t2);
+          addEdge(t2, t0);
         }
       }
-      if (!pointer.x && !pointer.y) {
-        pointer.x = w * 0.68;
-        pointer.y = h * 0.42;
-      }
+      const adj = verts.map(() => []);
+      edges.forEach(([a, b], idx) => {
+        adj[a].push(idx);
+        adj[b].push(idx);
+      });
+      return { verts, edges, adj };
+    };
+
+    const geo = buildGeodesic();
+    const octVerts = [
+      [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1],
+    ];
+    const octEdges = [
+      [0, 2], [0, 3], [0, 4], [0, 5],
+      [1, 2], [1, 3], [1, 4], [1, 5],
+      [2, 4], [4, 3], [3, 5], [5, 2],
+    ];
+
+    const runners = Array.from({ length: 8 }, (_, idx) => ({
+      edgeIdx: (idx * 15) % geo.edges.length,
+      dir: idx % 2 === 0 ? 1 : -1,
+      t: (idx * 0.13) % 1,
+      speed: 0.48 + (idx % 4) * 0.14,
+      cool: idx % 3 === 1,
+    }));
+
+    const depths = [0.25, 0.55, 1.0];
+    const stars = Array.from({ length: 132 }, (_, idx) => ({
+      ux: ((idx * 73 + 17) % 1000) / 1000,
+      uy: ((idx * 197 + 43) % 1000) / 1000,
+      depth: depths[idx % 3],
+      accent: idx % 5 === 0,
+      phase: idx * 0.61,
+    }));
+
+    const haloVerts = Array.from({ length: 28 }, (_, i) => {
+      const a = (i / 28) * Math.PI * 2;
+      return [Math.cos(a), 0.22 * Math.sin(a * 2), Math.sin(a)];
+    });
+
+    const geoProjX = new Float32Array(geo.verts.length);
+    const geoProjY = new Float32Array(geo.verts.length);
+    const geoRotZ = new Float32Array(geo.verts.length);
+    const octProjX = new Float32Array(octVerts.length);
+    const octProjY = new Float32Array(octVerts.length);
+    const octRotZ = new Float32Array(octVerts.length);
+    const haloProjX = new Float32Array(haloVerts.length);
+    const haloProjY = new Float32Array(haloVerts.length);
+    const haloRotZ = new Float32Array(haloVerts.length);
+
+    let bgW = 0, bgH = 0, bgDpr = 1;
+    let cw = 280, ch = 280, coreDpr = 1;
+    let heroRect = hero.getBoundingClientRect();
+
+    let tx = 0, ty = 0, nx = 0, ny = 0;
+    let pointerActive = false;
+    let userYaw = 0, userPitch = 0, velYaw = 0, velPitch = 0;
+    let dragging = false, dragDist = 0, lastX = 0, lastY = 0;
+    let pulse = 0;
+    let scrollY = window.scrollY;
+    let running = false, visible = true, raf = 0;
+    let lastTime = performance.now();
+    const t0 = lastTime;
+
+    const resize = () => {
+      bgDpr = Math.min(window.devicePixelRatio || 1, 2);
+      coreDpr = bgDpr;
+      heroRect = hero.getBoundingClientRect();
+      bgW = heroRect.width || window.innerWidth;
+      bgH = heroRect.height || window.innerHeight;
+      bgCanvas.width = Math.round(bgW * bgDpr);
+      bgCanvas.height = Math.round(bgH * bgDpr);
+      bgCtx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
+
+      const cRect = coreCanvas.getBoundingClientRect();
+      cw = cRect.width || 280;
+      ch = cRect.height || 280;
+      coreCanvas.width = Math.round(cw * coreDpr);
+      coreCanvas.height = Math.round(ch * coreDpr);
+      coreCtx.setTransform(coreDpr, 0, 0, coreDpr, 0, 0);
       if (!running) draw(performance.now());
     };
 
+    const projectSet = (verts, yaw, pitch, radius, fov, cx, cy, outX, outY, outZ) => {
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+      const cpt = Math.cos(pitch), spt = Math.sin(pitch);
+      for (let i = 0; i < verts.length; i++) {
+        const v = verts[i];
+        const x1 = v[0] * cyw - v[2] * syw;
+        const z1 = v[0] * syw + v[2] * cyw;
+        const y2 = v[1] * cpt - z1 * spt;
+        const z2 = v[1] * spt + z1 * cpt;
+        const scale = fov / (fov - z2 * radius);
+        outX[i] = cx + x1 * radius * scale;
+        outY[i] = cy + y2 * radius * scale;
+        outZ[i] = z2;
+      }
+    };
+
     const draw = (now) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
       const t = (now - t0) / 1000;
 
       if (!reduceMotion) {
-        if (pointer.active) {
-          pointer.strength += (1 - pointer.strength) * 0.08;
-          pointer.x += (pointer.tx - pointer.x) * 0.14;
-          pointer.y += (pointer.ty - pointer.y) * 0.14;
-        } else {
-          // Idle: a soft "lens" drifts on its own (also what touch users see)
-          const ix = w * (0.66 + 0.2 * Math.sin(t * 0.31));
-          const iy = h * (0.44 + 0.22 * Math.sin(t * 0.47 + 1.3));
-          pointer.x += (ix - pointer.x) * 0.025;
-          pointer.y += (iy - pointer.y) * 0.025;
-          pointer.strength += (0.6 - pointer.strength) * 0.03;
+        if (!pointerActive && !dragging) {
+          tx = 0.28 * Math.sin(t * 0.45);
+          ty = 0.22 * Math.cos(t * 0.33);
+        }
+        nx += (tx - nx) * 0.075;
+        ny += (ty - ny) * 0.075;
+
+        if (!dragging) {
+          userYaw += velYaw;
+          userPitch += velPitch;
+          velYaw *= 0.94;
+          velPitch *= 0.94;
+        }
+        pulse = Math.max(0, pulse - dt * 1.4);
+
+        for (let r = 0; r < runners.length; r++) {
+          const rn = runners[r];
+          rn.t += rn.speed * rn.dir * dt;
+          if (rn.t >= 1 || rn.t <= 0) {
+            const edge = geo.edges[rn.edgeIdx];
+            const node = rn.t >= 1 ? edge[1] : edge[0];
+            const choices = geo.adj[node];
+            const nextEdgeIdx = choices[(Math.floor(t * 17 + r * 5)) % choices.length];
+            const nextEdge = geo.edges[nextEdgeIdx];
+            rn.edgeIdx = nextEdgeIdx;
+            if (nextEdge[0] === node) {
+              rn.dir = 1;
+              rn.t = 0.02;
+            } else {
+              rn.dir = -1;
+              rn.t = 0.98;
+            }
+          }
         }
       } else {
-        pointer.strength = 0.6;
+        nx = 0.14;
+        ny = -0.1;
       }
 
-      for (let k = ripples.length - 1; k >= 0; k--) {
-        ripples[k].age = (now - ripples[k].start) / 1000;
-        if (ripples[k].age > 2.4) ripples.splice(k, 1);
-      }
+      const sy = Math.min(scrollY, bgH * 1.2);
 
-      ctx.clearRect(0, 0, w, h);
-      const R = Math.max(150, Math.min(240, w * 0.16));
-      const R2 = R * R;
-      const px = pointer.x, py = pointer.y, s = pointer.strength;
-      let n = 0;
-
-      ctx.fillStyle = '#ffffff';
-      for (let i = 0; i < dots.length; i += 2) {
-        const ox = dots[i], oy = dots[i + 1];
-        let x = ox, y = oy, infl = 0;
-        const dx = ox - px, dy = oy - py;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < R2) {
-          const d = Math.sqrt(d2) || 0.001;
-          let f = 1 - d / R;
-          f = f * f * (3 - 2 * f);
-          infl = f * s;
-          const push = infl * 16;
-          x += (dx / d) * push;
-          y += (dy / d) * push;
+      // 1. Deep 3-plane parallax star/dot matrix
+      bgCtx.clearRect(0, 0, bgW, bgH);
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        const px = ((st.ux * bgW - nx * 28 * st.depth) % bgW + bgW) % bgW;
+        const py = ((st.uy * bgH - ny * 20 * st.depth - sy * 0.22 * st.depth) % bgH + bgH) % bgH;
+        const twinkle = 0.55 + 0.45 * Math.sin(t * 1.4 + st.phase);
+        const alpha = (0.14 + st.depth * 0.32) * twinkle;
+        const sz = 0.9 + st.depth * 1.35;
+        if (st.accent) {
+          bgCtx.fillStyle = st.depth > 0.6
+            ? `rgba(198, 244, 50, ${Math.min(0.85, alpha * 1.35)})`
+            : `rgba(56, 189, 248, ${Math.min(0.75, alpha * 1.2)})`;
+        } else {
+          bgCtx.fillStyle = `rgba(244, 244, 242, ${alpha})`;
         }
-        let rip = 0;
-        for (let k = 0; k < ripples.length; k++) {
-          const rp = ripples[k];
-          const rx = ox - rp.x, ry = oy - rp.y;
-          const band = Math.abs(Math.sqrt(rx * rx + ry * ry) - rp.age * 560);
-          if (band < 70) rip = Math.max(rip, (1 - band / 70) * (1 - rp.age / 2.4));
-        }
-        const wave = 0.5 + 0.5 * Math.sin(ox * 0.011 + t * 0.8) * Math.cos(oy * 0.013 - t * 0.6);
-        const glow = Math.min(1, Math.max(infl, rip));
-        const base = 0.05 + wave * 0.13;
-        const size = 1.2 + glow * 1.5;
+        bgCtx.fillRect(px - sz * 0.5, py - sz * 0.5, sz, sz);
+      }
 
-        ctx.globalAlpha = base * (1 - glow);
-        ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
+      // 2. Central 3D Geodesic Sphere + Inner Octahedron
+      coreCtx.clearRect(0, 0, cw, ch);
+      const cx = cw * 0.5;
+      const cy = ch * 0.5;
+      const baseR = Math.min(cw, ch) * 0.35 + pulse * 10;
+      const fov = 520;
+      const yaw = (reduceMotion ? 0.35 : t * 0.32) + nx * 0.55 + userYaw + sy * 0.0018;
+      const pitch = -0.22 + ny * 0.42 + userPitch + sy * 0.0014;
 
-        if (glow > 0.01) {
-          buf[n++] = x; buf[n++] = y; buf[n++] = size; buf[n++] = 0.15 + glow * 0.85;
+      const glowGrad = coreCtx.createRadialGradient(cx, cy, baseR * 0.08, cx, cy, baseR * 1.25);
+      glowGrad.addColorStop(0, `rgba(198, 244, 50, ${(0.14 + pulse * 0.16).toFixed(3)})`);
+      glowGrad.addColorStop(0.45, 'rgba(56, 189, 248, 0.06)');
+      glowGrad.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      coreCtx.fillStyle = glowGrad;
+      coreCtx.fillRect(0, 0, cw, ch);
+
+      projectSet(geo.verts, yaw, pitch, baseR, fov, cx, cy, geoProjX, geoProjY, geoRotZ);
+      projectSet(
+        octVerts,
+        -yaw * 1.35,
+        -pitch * 1.15 + (reduceMotion ? 0 : t * 0.5),
+        baseR * 0.44,
+        fov,
+        cx,
+        cy,
+        octProjX,
+        octProjY,
+        octRotZ
+      );
+      projectSet(
+        haloVerts,
+        yaw * -0.6,
+        pitch * 0.7,
+        baseR * 1.24,
+        fov,
+        cx,
+        cy,
+        haloProjX,
+        haloProjY,
+        haloRotZ
+      );
+
+      // Back edges
+      coreCtx.lineWidth = 0.85;
+      for (let i = 0; i < geo.edges.length; i++) {
+        const [a, b] = geo.edges[i];
+        const zMid = (geoRotZ[a] + geoRotZ[b]) * 0.5;
+        if (zMid >= 0) continue;
+        const alpha = Math.max(0.06, 0.17 + zMid * 0.12);
+        coreCtx.strokeStyle = `rgba(166, 166, 173, ${alpha.toFixed(3)})`;
+        coreCtx.beginPath();
+        coreCtx.moveTo(geoProjX[a], geoProjY[a]);
+        coreCtx.lineTo(geoProjX[b], geoProjY[b]);
+        coreCtx.stroke();
+      }
+
+      // Inner counter-rotating cyan octahedron
+      coreCtx.lineWidth = 1.2;
+      for (let i = 0; i < octEdges.length; i++) {
+        const [a, b] = octEdges[i];
+        const zMid = (octRotZ[a] + octRotZ[b]) * 0.5;
+        const alpha = 0.25 + (zMid + 1) * 0.26;
+        coreCtx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+        coreCtx.beginPath();
+        coreCtx.moveTo(octProjX[a], octProjY[a]);
+        coreCtx.lineTo(octProjX[b], octProjY[b]);
+        coreCtx.stroke();
+      }
+      for (let i = 0; i < octVerts.length; i++) {
+        coreCtx.fillStyle = `rgba(56, 189, 248, ${(0.45 + (octRotZ[i] + 1) * 0.25).toFixed(3)})`;
+        coreCtx.beginPath();
+        coreCtx.arc(octProjX[i], octProjY[i], 2.2, 0, Math.PI * 2);
+        coreCtx.fill();
+      }
+
+      // Front geodesic edges
+      coreCtx.lineWidth = 1.15;
+      for (let i = 0; i < geo.edges.length; i++) {
+        const [a, b] = geo.edges[i];
+        const zMid = (geoRotZ[a] + geoRotZ[b]) * 0.5;
+        if (zMid < 0) continue;
+        const alpha = Math.min(0.88, 0.22 + zMid * 0.58 + pulse * 0.25);
+        coreCtx.strokeStyle = `rgba(198, 244, 50, ${alpha.toFixed(3)})`;
+        coreCtx.beginPath();
+        coreCtx.moveTo(geoProjX[a], geoProjY[a]);
+        coreCtx.lineTo(geoProjX[b], geoProjY[b]);
+        coreCtx.stroke();
+      }
+
+      // Traveling telemetry sparks along geodesic edges
+      for (let i = 0; i < runners.length; i++) {
+        const rn = runners[i];
+        const [a, b] = geo.edges[rn.edgeIdx];
+        const x = geoProjX[a] + (geoProjX[b] - geoProjX[a]) * rn.t;
+        const y = geoProjY[a] + (geoProjY[b] - geoProjY[a]) * rn.t;
+        const z = geoRotZ[a] + (geoRotZ[b] - geoRotZ[a]) * rn.t;
+        const alpha = Math.max(0.2, 0.45 + z * 0.5);
+        coreCtx.fillStyle = rn.cool
+          ? `rgba(56, 189, 248, ${alpha.toFixed(3)})`
+          : `rgba(198, 244, 50, ${alpha.toFixed(3)})`;
+        coreCtx.beginPath();
+        coreCtx.arc(x, y, z > 0 ? 2.6 : 1.7, 0, Math.PI * 2);
+        coreCtx.fill();
+      }
+
+      // Depth-scaled geodesic vertices
+      for (let i = 0; i < geo.verts.length; i++) {
+        const z = geoRotZ[i];
+        if (z > 0.15) {
+          coreCtx.fillStyle = z > 0.72 ? '#ffffff' : `rgba(198, 244, 50, ${(0.5 + z * 0.48).toFixed(3)})`;
+          coreCtx.beginPath();
+          coreCtx.arc(geoProjX[i], geoProjY[i], 1.5 + z * 1.4, 0, Math.PI * 2);
+          coreCtx.fill();
+        } else {
+          coreCtx.fillStyle = 'rgba(166, 166, 173, 0.28)';
+          coreCtx.fillRect(geoProjX[i] - 0.8, geoProjY[i] - 0.8, 1.6, 1.6);
         }
       }
 
-      ctx.fillStyle = `rgb(${ACCENT[0]}, ${ACCENT[1]}, ${ACCENT[2]})`;
-      for (let j = 0; j < n; j += 4) {
-        const sz = buf[j + 2];
-        ctx.globalAlpha = buf[j + 3] * Math.min(1, (buf[j + 3] - 0.15) * 4);
-        ctx.fillRect(buf[j] - sz / 2, buf[j + 1] - sz / 2, sz, sz);
+      // Equatorial 3D halo ring dots
+      for (let i = 0; i < haloVerts.length; i++) {
+        const z = haloRotZ[i];
+        const alpha = Math.max(0.14, 0.34 + z * 0.45);
+        const r = z > 0 ? 1.85 : 1.15;
+        coreCtx.fillStyle = i % 2 === 0
+          ? `rgba(198, 244, 50, ${alpha.toFixed(3)})`
+          : `rgba(56, 189, 248, ${(alpha * 0.9).toFixed(3)})`;
+        coreCtx.beginPath();
+        coreCtx.arc(haloProjX[i], haloProjY[i], r, 0, Math.PI * 2);
+        coreCtx.fill();
       }
-      ctx.globalAlpha = 1;
+
+      // 3. Multi-layer DOM 3D & scroll parallax transforms
+      if (glowA) glowA.style.transform = `translate3d(${(-nx * 30).toFixed(1)}px, ${(-ny * 22 + sy * 0.3).toFixed(1)}px, 0)`;
+      if (glowB) glowB.style.transform = `translate3d(${(nx * 24).toFixed(1)}px, ${(ny * 18 + sy * 0.2).toFixed(1)}px, 0)`;
+      if (heroCopy) heroCopy.style.transform = `translate3d(${(-nx * 8).toFixed(1)}px, ${(-ny * 5 - sy * 0.08).toFixed(1)}px, 0)`;
+      if (stage3d) {
+        stage3d.style.transform = `rotateX(${(-ny * 13 + sy * 0.022).toFixed(2)}deg) rotateY(${(nx * 16).toFixed(2)}deg) translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 10 - sy * 0.16).toFixed(1)}px, 0)`;
+      }
 
       if (running) raf = requestAnimationFrame(draw);
     };
@@ -215,6 +466,7 @@
     const start = () => {
       if (running || reduceMotion || !visible) return;
       running = true;
+      lastTime = performance.now();
       raf = requestAnimationFrame(draw);
     };
     const stop = () => {
@@ -222,37 +474,61 @@
       cancelAnimationFrame(raf);
     };
 
-    const localPoint = (e) => {
-      rect = canvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    };
     hero.addEventListener('pointermove', (e) => {
-      const p = localPoint(e);
-      pointer.tx = p.x;
-      pointer.ty = p.y;
-      if (!pointer.active && e.pointerType === 'mouse') {
-        pointer.active = true;
-      }
+      heroRect = hero.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, ((e.clientX - heroRect.left) / (heroRect.width || 1)) * 2 - 1));
+      ty = Math.max(-1, Math.min(1, ((e.clientY - heroRect.top) / (heroRect.height || 1)) * 2 - 1));
+      if (!pointerActive && e.pointerType === 'mouse') pointerActive = true;
       if (reduceMotion) {
-        pointer.x = p.x;
-        pointer.y = p.y;
+        nx = tx * 0.4;
+        ny = ty * 0.4;
         draw(performance.now());
       }
     });
-    hero.addEventListener('pointerleave', () => { pointer.active = false; });
-    hero.addEventListener('pointerdown', (e) => {
-      if (reduceMotion) return;
-      const p = localPoint(e);
-      ripples.push({ x: p.x, y: p.y, start: performance.now(), age: 0 });
-      if (ripples.length > 4) ripples.shift();
-    });
+    hero.addEventListener('pointerleave', () => { pointerActive = false; });
+
+    if (stageEl) {
+      stageEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        dragDist = 0;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        stageEl.classList.add('is-dragging');
+        if (stageEl.setPointerCapture) {
+          try { stageEl.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      stageEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        dragDist += Math.hypot(dx, dy);
+        velYaw = dx * 0.009;
+        velPitch = dy * 0.009;
+        userYaw += velYaw;
+        userPitch += velPitch;
+        if (reduceMotion) draw(performance.now());
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        stageEl.classList.remove('is-dragging');
+        if (dragDist < 6) pulse = 1.0;
+      };
+      stageEl.addEventListener('pointerup', endDrag);
+      stageEl.addEventListener('pointercancel', endDrag);
+    }
+
+    window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
 
     if ('ResizeObserver' in window) {
       let resizeRaf = 0;
       new ResizeObserver(() => {
         cancelAnimationFrame(resizeRaf);
         resizeRaf = requestAnimationFrame(resize);
-      }).observe(canvas);
+      }).observe(hero);
     } else {
       window.addEventListener('resize', resize);
     }
