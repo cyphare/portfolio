@@ -3,20 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arnold's Portfolio</title>
-  <meta name="description" content="Portfolio of Arnold G. B. Situmorang: Information Technology student at Universitas Gadjah Mada, Tanoto Scholar, award-winning ML-IoT builder and English debater based in Yogyakarta, Indonesia.">
-  <meta name="theme-color" content="#09090b">
-  <meta name="color-scheme" content="dark">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Arnold's Portfolio">
-  <meta property="og:description" content="IT student at Universitas Gadjah Mada, Tanoto Scholar, award-winning ML-IoT builder and English debater.">
-  <meta name="twitter:card" content="summary">
+  <title>Arnold G. B. Situmorang</title>
+  <meta name="description" content="Portfolio of Arnold G. B. Situmorang: Information Technology student at Universitas Gadjah Mada, Tanoto Scholar, ML-IoT builder and English debater based in Yogyakarta, Indonesia.">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
   <script src="js/main.js" defer></script>
   <script type="application/ld+json">
   {
@@ -35,1172 +29,515 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="nav">
-    <div class="container nav__inner">
-      <a class="brand" href="#top" aria-label="Arnold G. B. Situmorang, back to top">
-        <span class="brand__mark" aria-hidden="true">A</span>
-        <span class="brand__name">Arnold's Portfolio</span>
-      </a>
-      <nav class="nav__menu" aria-label="Primary">
-        <ul class="nav__links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#recognition">Recognition</a></li>
-          <li><a href="#education">Education</a></li>
-        </ul>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Arnold G. B. Situmorang</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#recognition">Recognition</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn--sm btn--ghost nav__cta" href="#contact">Let's talk</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="nav__toggle-label">Menu</span>
-        <span class="nav__toggle-icon" aria-hidden="true"><span></span><span></span></span>
-      </button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
     </div>
-    <span class="nav__progress" aria-hidden="true"></span>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <div class="menu" id="menu">
-    <nav aria-label="Mobile">
-      <ol class="menu__links">
-        <li><a href="#about"><span>01</span>About</a></li>
-        <li><a href="#work"><span>02</span>Work</a></li>
-        <li><a href="#experience"><span>03</span>Experience</a></li>
-        <li><a href="#recognition"><span>04</span>Recognition</a></li>
-        <li><a href="#education"><span>05</span>Education</a></li>
-        <li><a href="#contact"><span>06</span>Contact</a></li>
-      </ol>
-    </nav>
-    <div class="menu__foot">
-      <a href="mailto:965arnold@gmail.com">965arnold@gmail.com</a>
-      <a href="https://www.linkedin.com/in/arnoldgbs" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    </div>
-  </div>
-
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top" aria-label="Introduction">
-      <canvas class="hero__canvas" aria-hidden="true"></canvas>
-      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
-      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
-
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <h1 class="hero__title">
-            <span class="line"><span>Arnold <span class="hero__title-dim">G.&nbsp;B.</span></span></span>
-            <span class="line"><span>Situmorang<span class="hero__title-dot" aria-hidden="true">.</span></span></span>
-          </h1>
-
-          <p class="hero__role">
-            <span class="sr-only">I build smart IoT systems, deep learning models, data dashboards, websites and bots, and winning debate cases.</span>
-            <span aria-hidden="true">I build <span class="scramble" data-scramble='["smart IoT systems","deep learning models","data dashboards","websites &amp; bots","winning debate cases"]'>smart IoT systems</span></span>
-          </p>
-
-          <p class="hero__sub">
-            Information Technology student at Universitas Gadjah Mada and a Tanoto Foundation scholar.
-            Award-winning in AI, IoT and English debate. I review music albums on the side.
-          </p>
-
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#work" data-magnetic>
-              Explore my work
-              <svg class="btn__icon btn__icon--down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="#contact" data-magnetic>Get in touch</a>
-          </div>
-        </div>
-
-        <dl class="hero__stats">
-          <div class="stat">
-            <dt class="stat__label">Overall rank, IT at UGM</dt>
-            <dd class="stat__value">Top 1%</dd>
-          </div>
-          <div class="stat">
-            <dt class="stat__label">Honors &amp; awards</dt>
-            <dd class="stat__value" data-count="7">7</dd>
-          </div>
-          <div class="stat">
-            <dt class="stat__label">Licenses &amp; certifications</dt>
-            <dd class="stat__value" data-count="14">14</dd>
-          </div>
-          <div class="stat">
-            <dt class="stat__label">International students guided</dt>
-            <dd class="stat__value" data-count="140" data-suffix="+">140+</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ============ MARQUEE ============ -->
-    <section class="marquee" aria-label="Skills and tools">
-      <div class="marquee__track">
-        <ul class="marquee__group">
-          <li>Machine Learning</li>
-          <li>Deep Learning</li>
-          <li>Internet of Things</li>
-          <li>Data Analysis</li>
-          <li>Big Data Processing</li>
-          <li>Image Processing</li>
-          <li>Python</li>
-          <li>AWS AI</li>
-          <li>MATLAB &amp; Simulink</li>
-          <li>Proteus</li>
-          <li>Web Development</li>
-          <li>Computer Networking</li>
-          <li>Livestream Production</li>
-          <li>Public Speaking</li>
-          <li>Debate</li>
-        </ul>
-        <ul class="marquee__group" aria-hidden="true">
-          <li>Machine Learning</li>
-          <li>Deep Learning</li>
-          <li>Internet of Things</li>
-          <li>Data Analysis</li>
-          <li>Big Data Processing</li>
-          <li>Image Processing</li>
-          <li>Python</li>
-          <li>AWS AI</li>
-          <li>MATLAB &amp; Simulink</li>
-          <li>Proteus</li>
-          <li>Web Development</li>
-          <li>Computer Networking</li>
-          <li>Livestream Production</li>
-          <li>Public Speaking</li>
-          <li>Debate</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal><span>01</span>About</p>
-          <h2 class="h2" id="about-title" data-reveal>A builder who <em>listens</em> first.</h2>
-        </header>
-
-        <div class="about__grid">
-          <div class="about__text">
-            <p class="about__lead" data-reveal>
-              I'm an Information Technology student at <strong>Universitas Gadjah Mada</strong> and a
-              <strong>Tanoto Foundation scholar</strong>. I work where machine learning, data and IoT meet,
-              and I'm happiest on environmental and tech projects built around automation and optimization.
-            </p>
-            <p data-reveal style="--d:1">
-              Outside the lab, I lead people. I've run recruitment for 200+ applicants, guided 140+ international
-              ASEAN students through engineering summer courses, and handled the tech and livestreams for
-              competitions with 2,900+ participants. I listen, I adapt, and I make sure everything goes smoothly.
-            </p>
-            <p data-reveal style="--d:2">
-              When I'm not building, I'm debating, tutoring, or writing music album reviews.
-            </p>
-          </div>
-
-          <aside class="about__side">
-            <figure class="portrait" data-reveal>
-              <div class="portrait__fallback" aria-hidden="true">
-                <span class="portrait__mono">A<em>.</em></span>
-                <span class="portrait__tag">Data · ML · IoT</span>
-              </div>
-              <img src="assets/portrait.jpg" alt="Portrait of Arnold G. B. Situmorang" width="800" height="1000" loading="lazy" decoding="async">
-              <figcaption class="portrait__cap">
-                <span>Arnold G. B. Situmorang</span>
-                <span>Yogyakarta, ID</span>
-              </figcaption>
-            </figure>
-          </aside>
+    <section class="hero" aria-label="Introduction">
+      <div class="wrap">
+        <h1>Arnold G. B. Situmorang</h1>
+        <p class="hero-lead">
+          Information Technology student at Universitas Gadjah Mada (Top 1% overall rank) and Tanoto Foundation scholar. I build smart IoT systems, deep learning models, data dashboards, websites and bots, and winning debate cases.
+        </p>
+        <p class="hero-sub">
+          Based in Yogyakarta, Indonesia. I review music albums on the side.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#work">Selected work</a>
+          <a class="btn-secondary" href="#contact">Get in touch</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ WORK ============ -->
-    <section class="section work" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal><span>02</span>Selected work</p>
-          <h2 class="h2" id="work-title" data-reveal>Things I've <em>built</em> and designed.</h2>
-        </header>
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="wrap narrow">
+        <h2 id="about-heading">A builder who listens first</h2>
+        <p>
+          I work where machine learning, data and IoT meet, and I'm happiest on environmental and tech projects built around automation and optimization.
+        </p>
+        <p>
+          Outside the lab, I lead people. I've run recruitment for 200+ applicants, guided 140+ international ASEAN students through engineering summer courses, and handled the tech and livestreams for competitions with 2,900+ participants. I listen, I adapt, and I make sure everything goes smoothly.
+        </p>
+        <p>
+          When I'm not building, I'm debating, tutoring, or writing music album reviews.
+        </p>
+        <p class="skills-line">
+          <strong>Tools &amp; disciplines:</strong> Machine Learning, Deep Learning, Internet of Things, Data Analysis, Big Data Processing, Image Processing, Python, AWS AI, MATLAB &amp; Simulink, Proteus, Web Development, Computer Networking, Livestream Production, Public Speaking, Debate.
+        </p>
+      </div>
+    </section>
 
-        <div class="bento">
-          <!-- Auditeer -->
-          <article class="card card--full" data-spotlight data-reveal>
-            <div class="card__visual viz-audit" aria-hidden="true">
-              <div class="audit">
-                <div class="audit__nav">
-                  <span class="audit__brand"><i></i>Auditeer</span>
-                  <div class="audit__tabs">
-                    <span class="is-on">Assistant</span>
-                    <span>Docs</span>
-                    <span>Data</span>
-                    <span>Benchmark</span>
-                  </div>
-                  <span class="audit__role">Data Engineer</span>
-                </div>
-                <div class="audit__main">
-                  <div class="audit__grid">
-                    <div class="audit__tile is-active">
-                      <span class="audit__kicker">Telecom CDR</span>
-                      <span class="audit__line"></span>
-                    </div>
-                    <div class="audit__tile">
-                      <span class="audit__kicker">Action Dispatch</span>
-                      <span class="audit__line audit__line--short"></span>
-                    </div>
-                    <div class="audit__tile">
-                      <span class="audit__kicker">RBAC Security</span>
-                      <span class="audit__line audit__line--mid"></span>
-                    </div>
-                    <div class="audit__tile">
-                      <span class="audit__kicker">UU PDP Compliance</span>
-                      <span class="audit__line"></span>
-                    </div>
-                  </div>
-                  <div class="audit__prompt">
-                    <span class="audit__placeholder">Ask a question…<i></i></span>
-                    <span class="audit__send"><svg viewBox="0 0 24 24"><path d="M12 18V6M7 11l5-5 5 5"/></svg></span>
-                  </div>
-                </div>
-              </div>
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="wrap">
+        <h2 id="work-heading">Selected work</h2>
+
+        <div class="work-list">
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://github.com/cyphare/auditeer" target="_blank" rel="noopener noreferrer">Auditeer</a></h3>
+              <span class="work-cat">Enterprise AI, RAG, Web App</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Enterprise AI · RAG · Web App</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://github.com/cyphare/auditeer" target="_blank" rel="noopener noreferrer">Auditeer</a></h3>
-              <p class="card__desc">An enterprise AI assistant that lets teams search internal SOPs and query live operational data in English or Indonesian, with role-based access control and automatic personal data masking.</p>
-              <p class="card__foot">Next.js · FastAPI · TypeScript · Python · SQLite</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>An enterprise AI assistant that lets teams search internal SOPs and query live operational data in English or Indonesian, with role-based access control and automatic personal data masking.</p>
+            <p class="work-stack">Next.js, FastAPI, TypeScript, Python, SQLite</p>
           </article>
 
-          <!-- ComfyAir -->
-          <article class="card" data-spotlight data-reveal>
-            <div class="card__visual viz-thermo" aria-hidden="true">
-              <span class="thermo__readout">24.5<small>°C</small></span>
-              <svg viewBox="0 0 240 160" preserveAspectRatio="none">
-                <rect class="thermo__band" x="0" y="50" width="240" height="42"/>
-                <line class="thermo__grid" x1="0" y1="32" x2="240" y2="32"/>
-                <line class="thermo__grid" x1="0" y1="71" x2="240" y2="71"/>
-                <line class="thermo__grid" x1="0" y1="110" x2="240" y2="110"/>
-                <path class="thermo__ambient" d="M0 44 C 45 52, 80 96, 130 104 S 195 88, 240 62"/>
-                <path class="thermo__area" d="M0 78 C 45 72, 85 56, 130 58 S 195 74, 240 66 L 240 160 L 0 160 Z"/>
-                <path class="thermo__curve" pathLength="1" d="M0 78 C 45 72, 85 56, 130 58 S 195 74, 240 66"/>
-                <circle class="thermo__dot" cx="62" cy="65" r="3"/>
-                <circle class="thermo__dot thermo__dot--active" cx="130" cy="58" r="4"/>
-                <circle class="thermo__dot" cx="196" cy="70" r="3"/>
-              </svg>
-              <span class="viz-tag">Sleep curve · −28% kWh</span>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://cyphare.github.io/ComfyAir/" target="_blank" rel="noopener noreferrer">ComfyAir</a></h3>
+              <span class="work-cat">Cloud, Machine Learning, SaaS</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Cloud · Machine Learning · SaaS</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://cyphare.github.io/ComfyAir/" target="_blank" rel="noopener noreferrer">ComfyAir</a></h3>
-              <p class="card__desc">A cloud and ML web app that uses live outdoor weather to recommend dynamic AC setpoints, optimize sleep temperature curves, and cut electricity costs without extra hardware.</p>
-              <p class="card__foot">Next.js · FastAPI · Supabase · TypeScript</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>A cloud and ML web app that uses live outdoor weather to recommend dynamic AC setpoints, optimize sleep temperature curves, and cut electricity costs without extra hardware.</p>
+            <p class="work-stack">Next.js, FastAPI, Supabase, TypeScript</p>
           </article>
 
-          <!-- MotorCenter -->
-          <article class="card card--wide" data-spotlight data-reveal style="--d:1">
-            <div class="card__visual viz-pipeline" aria-hidden="true">
-              <div class="pipe">
-                <div class="pipe__bar">
-                  <span class="pipe__dots"><i></i><i></i><i></i></span>
-                  <span class="pipe__id">motor-center / ticket #MC-024</span>
-                  <span class="pipe__status"><i></i>In Progress</span>
-                </div>
-                <div class="pipe__stages">
-                  <div class="pipe__step is-done">
-                    <span class="pipe__node">01</span>
-                    <span class="pipe__label">Queued</span>
-                  </div>
-                  <span class="pipe__line is-done"></span>
-                  <div class="pipe__step is-done">
-                    <span class="pipe__node">02</span>
-                    <span class="pipe__label">Inspect</span>
-                  </div>
-                  <span class="pipe__line is-active"></span>
-                  <div class="pipe__step is-active">
-                    <span class="pipe__node">03</span>
-                    <span class="pipe__label">Repair</span>
-                  </div>
-                  <span class="pipe__line"></span>
-                  <div class="pipe__step">
-                    <span class="pipe__node">04</span>
-                    <span class="pipe__label">Ready</span>
-                  </div>
-                  <span class="pipe__line"></span>
-                  <div class="pipe__step">
-                    <span class="pipe__node">05</span>
-                    <span class="pipe__label">Picked Up</span>
-                  </div>
-                </div>
-                <div class="pipe__foot">
-                  <span class="pipe__meta">Stock · Atomic Sync</span>
-                  <span class="pipe__pill">5-Role RBAC</span>
-                  <span class="pipe__pill pipe__pill--accent">PDF Invoice</span>
-                </div>
-              </div>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://github.com/cyphare/motor-center-system" target="_blank" rel="noopener noreferrer">MotorCenter</a></h3>
+              <span class="work-cat">Full-Stack, Web App, Enterprise System</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Full-Stack · Web App · Enterprise System</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://github.com/cyphare/motor-center-system" target="_blank" rel="noopener noreferrer">MotorCenter</a></h3>
-              <p class="card__desc">A full-stack motorcycle workshop and inventory management platform with a 5-stage live service tracker, atomic spare-part stock deduction, 5-role access control, and automated PDF invoicing.</p>
-              <p class="card__foot">Next.js · Express · TypeScript · MongoDB</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>A full-stack motorcycle workshop and inventory management platform with a 5-stage live service tracker, atomic spare-part stock deduction, 5-role access control, and automated PDF invoicing.</p>
+            <p class="work-stack">Next.js, Express, TypeScript, MongoDB</p>
           </article>
 
-          <!-- Agri-Hub -->
-          <article class="card card--wide" data-spotlight data-reveal>
-            <div class="card__visual viz-rag" aria-hidden="true">
-              <div class="rag">
-                <div class="rag__bar">
-                  <span class="rag__dots"><i></i><i></i><i></i></span>
-                  <span class="rag__id">agri-hub / pakcoy-rag</span>
-                  <span class="rag__status"><i></i>06:00 Brief</span>
-                </div>
-                <div class="rag__stage">
-                  <div class="rag__node rag__sensors">
-                    <span class="rag__kicker">MQTT · IoT</span>
-                    <div class="rag__kv"><span>pH</span><b>6.1</b></div>
-                    <div class="rag__kv"><span>TDS</span><b>1155</b></div>
-                    <div class="rag__kv"><span>H2O</span><b>26.6°</b></div>
-                  </div>
-                  <span class="rag__wire"><i></i></span>
-                  <div class="rag__node rag__engine">
-                    <span class="rag__kicker rag__kicker--accent">Hybrid RAG</span>
-                    <span class="rag__lane"><i class="is-cool"></i>pgvector</span>
-                    <span class="rag__lane"><i class="is-lime"></i>RRF · Rerank</span>
-                  </div>
-                  <span class="rag__wire rag__wire--2"><i></i></span>
-                  <div class="rag__node rag__brief">
-                    <span class="rag__kicker">AI Action</span>
-                    <span class="rag__line is-accent"></span>
-                    <span class="rag__line"></span>
-                    <span class="rag__badge">Recall 1.00</span>
-                  </div>
-                </div>
-                <div class="rag__foot">
-                  <span class="rag__meta">7 Sensors · 10 Actuators</span>
-                  <span class="rag__pill">Faithfulness 0.91</span>
-                  <span class="rag__pill rag__pill--accent">RAGAS 1.00</span>
-                </div>
-              </div>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://drive.google.com/file/d/1OdT5bKIbuEqc1Ch5N3AiVbd6CFBwtJ6p/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Agri-Hub</a></h3>
+              <span class="work-cat">IoT, Hybrid RAG, AgTech</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>IoT · Hybrid RAG · AgTech</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://drive.google.com/file/d/1OdT5bKIbuEqc1Ch5N3AiVbd6CFBwtJ6p/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Agri-Hub</a></h3>
-              <p class="card__desc">An automated IoT hydroponic system for Pakcoy crops paired with a Hybrid RAG pipeline that turns daily sensor telemetry into grounded agronomy briefs and action plans.</p>
-              <p class="card__foot">ESP32 · Arduino · MQTT · PostgreSQL</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>An automated IoT hydroponic system for Pakcoy crops paired with a Hybrid RAG pipeline that turns daily sensor telemetry into grounded agronomy briefs and action plans.</p>
+            <p class="work-stack">ESP32, Arduino, MQTT, PostgreSQL</p>
           </article>
 
-          <!-- Formula 1 Data Engineering & PCA -->
-          <article class="card" data-spotlight data-reveal style="--d:1">
-            <div class="card__visual viz-pca" aria-hidden="true">
-              <div class="pca__stat">
-                <span class="pca__readout">73.01<small>%</small></span>
-                <span class="pca__sub">variance</span>
-              </div>
-              <svg viewBox="0 0 260 170">
-                <line class="pca__axis" x1="46" y1="86" x2="236" y2="86"/>
-                <line class="pca__axis" x1="148" y1="22" x2="148" y2="142"/>
-                <text class="pca__label" x="238" y="89">PC1</text>
-                <text class="pca__label" x="153" y="29">PC2</text>
-                <ellipse class="pca__ellipse" cx="146" cy="86" rx="72" ry="32" transform="rotate(-11 146 86)"/>
-                <path class="pca__vec" pathLength="1" d="M74 100 L220 72"/>
-                <g class="pca__pts pca__pts--top">
-                  <circle class="is-key" cx="84" cy="96" r="3.4"/>
-                  <circle class="is-key" cx="95" cy="82" r="3.2"/>
-                  <circle cx="88" cy="70" r="2.4"/>
-                  <circle cx="102" cy="98" r="2.6"/>
-                  <circle cx="106" cy="64" r="2.3"/>
-                  <circle cx="112" cy="88" r="2.8"/>
-                  <circle cx="118" cy="108" r="2.2"/>
-                  <circle cx="96" cy="112" r="2.3"/>
-                  <circle cx="122" cy="74" r="2.5"/>
-                  <circle cx="128" cy="94" r="2.3"/>
-                  <circle cx="115" cy="56" r="2.1"/>
-                  <circle cx="134" cy="80" r="2.2"/>
-                </g>
-                <g class="pca__pts pca__pts--mid">
-                  <circle cx="142" cy="68" r="2.1"/>
-                  <circle cx="145" cy="102" r="2.2"/>
-                  <circle cx="152" cy="76" r="2"/>
-                  <circle cx="155" cy="92" r="2.2"/>
-                  <circle cx="139" cy="115" r="1.9"/>
-                  <circle cx="158" cy="60" r="2"/>
-                </g>
-                <g class="pca__pts pca__pts--tail">
-                  <circle cx="168" cy="84" r="2.4"/>
-                  <circle cx="174" cy="68" r="2.3"/>
-                  <circle cx="180" cy="98" r="2.5"/>
-                  <circle cx="186" cy="76" r="2.6"/>
-                  <circle cx="194" cy="62" r="2.2"/>
-                  <circle cx="198" cy="90" r="2.4"/>
-                  <circle cx="206" cy="74" r="2.7"/>
-                  <circle cx="212" cy="104" r="2.1"/>
-                  <circle cx="172" cy="110" r="2.1"/>
-                  <circle cx="216" cy="66" r="2.3"/>
-                </g>
-              </svg>
-              <span class="viz-tag">6D → 2D · |Z| &lt; 3</span>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://drive.google.com/file/d/1ROLx-7AraVVM_99E7eq3g6srZgfjFRIg/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Formula 1 Data Engineering &amp; PCA</a></h3>
+              <span class="work-cat">Data Engineering, Analytics</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Data Engineering · Analytics</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://drive.google.com/file/d/1ROLx-7AraVVM_99E7eq3g6srZgfjFRIg/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Formula 1 Data Engineering &amp; PCA</a></h3>
-              <p class="card__desc">An end-to-end preprocessing and PCA pipeline across 27,480 Formula 1 race records, compressing six telemetry features into two components while retaining 73.01% variance.</p>
-              <p class="card__foot">Python · Pandas · NumPy · SciPy · Scikit-Learn</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>An end-to-end preprocessing and PCA pipeline across 27,480 Formula 1 race records, compressing six telemetry features into two components while retaining 73.01% variance.</p>
+            <p class="work-stack">Python, Pandas, NumPy, SciPy, Scikit-Learn</p>
           </article>
 
-          <!-- Cassava -->
-          <article class="card" data-spotlight data-reveal>
-            <div class="card__visual viz-leaf" aria-hidden="true">
-              <svg viewBox="0 0 200 160">
-                <g class="leaf">
-                  <path class="leaf__shape" d="M100 18 C 132 40, 150 72, 138 104 C 128 128, 112 140, 100 146 C 88 140, 72 128, 62 104 C 50 72, 68 40, 100 18 Z"/>
-                  <path class="leaf__vein" d="M100 26 L100 146 M100 60 L124 46 M100 60 L76 46 M100 84 L130 70 M100 84 L70 70 M100 108 L126 96 M100 108 L74 96"/>
-                </g>
-                <circle class="leaf__spot" cx="118" cy="78" r="5"/>
-                <circle class="leaf__spot" cx="84" cy="102" r="3.5"/>
-                <circle class="leaf__spot" cx="110" cy="114" r="2.5"/>
-                <path class="leaf__box" d="M96 58 h-6 v6 M136 58 h6 v6 M96 128 h-6 v-6 M136 128 h6 v-6"/>
-              </svg>
-              <span class="leaf__scan"></span>
-              <span class="viz-tag">Scanning leaf…</span>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://drive.google.com/file/d/13FOzkg8AOc68910maKRDryUS-u_1615O/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Cassava Leaf Disease Detection</a></h3>
+              <span class="work-cat">Deep Learning, Vision</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Deep Learning · Vision</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://drive.google.com/file/d/13FOzkg8AOc68910maKRDryUS-u_1615O/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Cassava Leaf Disease Detection</a></h3>
-              <p class="card__desc">A deep learning model, served through a website, that spots cassava leaf diseases from nothing more than a photo of the leaf.</p>
-              <p class="card__foot">PyTorch · Torchvision</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>A deep learning model, served through a website, that spots cassava leaf diseases from nothing more than a photo of the leaf.</p>
+            <p class="work-stack">PyTorch, Torchvision</p>
           </article>
 
-          <!-- Chili-Hub -->
-          <article class="card card--wide card--feature" data-spotlight data-reveal style="--d:1">
-            <div class="card__visual viz-dash" aria-hidden="true">
-              <div class="dash">
-                <div class="dash__bar">
-                  <span class="dash__dots"><i></i><i></i><i></i></span>
-                  <span class="dash__title">chili-hub / environment</span>
-                  <span class="dash__status"><i></i>Optimal</span>
-                </div>
-                <svg class="dash__chart" viewBox="0 0 400 140" preserveAspectRatio="none">
-                  <rect class="dash__band" x="0" y="44" width="400" height="44"/>
-                  <line class="dash__grid" x1="0" y1="20" x2="400" y2="20"/>
-                  <line class="dash__grid" x1="0" y1="66" x2="400" y2="66"/>
-                  <line class="dash__grid" x1="0" y1="112" x2="400" y2="112"/>
-                  <path class="dash__area" d="M0 104 C 30 98, 50 84, 80 78 S 130 52, 160 58 S 210 74, 240 66 S 290 50, 320 60 S 370 70, 400 62 L 400 140 L 0 140 Z"/>
-                  <path class="dash__line" pathLength="1" d="M0 104 C 30 98, 50 84, 80 78 S 130 52, 160 58 S 210 74, 240 66 S 290 50, 320 60 S 370 70, 400 62"/>
-                </svg>
-                <div class="dash__foot">
-                  <span class="dash__chip">Auto mode <b></b></span>
-                  <span class="dash__meter"><i style="--v:.72"></i></span>
-                  <span class="dash__meter"><i style="--v:.54"></i></span>
-                  <span class="dash__meter"><i style="--v:.86"></i></span>
-                </div>
-              </div>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://drive.google.com/file/d/13FOzkg8AOc68910maKRDryUS-u_1615O/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Chili-Hub</a></h3>
+              <span class="work-cat">IoT, Dashboard, Automation</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>IoT · Dashboard · Automation</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://drive.google.com/file/d/13FOzkg8AOc68910maKRDryUS-u_1615O/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Chili-Hub</a></h3>
-              <p class="card__desc">An automated IoT system with an integrated dashboard that keeps chili crops in their optimal growing environment, so farmers can tend them remotely.</p>
-              <p class="card__foot">ESP32 · Arduino · MQTT · Python</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>An automated IoT system with an integrated dashboard that keeps chili crops in their optimal growing environment, so farmers can tend them remotely.</p>
+            <p class="work-stack">ESP32, Arduino, MQTT, Python</p>
           </article>
 
-          <!-- Breathe Lab -->
-          <article class="card" data-spotlight data-reveal>
-            <div class="card__visual viz-wave" aria-hidden="true">
-              <svg viewBox="0 0 400 160" preserveAspectRatio="none">
-                <g class="wave wave--1"><path d="M0 80 Q 50 30 100 80 T 200 80 T 300 80 T 400 80 T 500 80 T 600 80 T 700 80 T 800 80"/></g>
-                <g class="wave wave--2"><path d="M0 80 Q 50 50 100 80 T 200 80 T 300 80 T 400 80 T 500 80 T 600 80 T 700 80 T 800 80"/></g>
-                <g class="wave wave--3"><path d="M0 80 Q 50 110 100 80 T 200 80 T 300 80 T 400 80 T 500 80 T 600 80 T 700 80 T 800 80"/></g>
-              </svg>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://hi-breathelab.id/" target="_blank" rel="noopener noreferrer">Breathe Lab Website</a></h3>
+              <span class="work-cat">Web, Research</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Web · Research</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://hi-breathelab.id/" target="_blank" rel="noopener noreferrer">Breathe Lab Website</a></h3>
-              <p class="card__desc">An all-in-one website for the Breathe Research Group.</p>
-              <p class="card__foot">PHP · Grav CMS · HTML5 · CSS3</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>An all-in-one website for the Breathe Research Group.</p>
+            <p class="work-stack">PHP, Grav CMS, HTML5, CSS3</p>
           </article>
 
-          <!-- Canteen Seating Simulation -->
-          <article class="card" data-spotlight data-reveal style="--d:1">
-            <div class="card__visual viz-canteen" aria-hidden="true">
-              <div class="canteen__stat">
-                <span class="canteen__readout">84.2<small>%</small></span>
-                <span class="canteen__sub">peak occ.</span>
-              </div>
-              <svg viewBox="0 0 240 160">
-                <line class="canteen__lane" x1="28" y1="36" x2="28" y2="134"/>
-                <circle class="canteen__q" cx="28" cy="48" r="2.8"/>
-                <circle class="canteen__q" cx="28" cy="64" r="2.8"/>
-                <circle class="canteen__q" cx="28" cy="80" r="2.8"/>
-
-                <!-- Table 1 (socket) -->
-                <rect class="canteen__table canteen__table--socket" x="52" y="44" width="36" height="22" rx="4"/>
-                <circle class="canteen__seat canteen__seat--lime" cx="70" cy="36" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--lime" cx="70" cy="74" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--lime" cx="44" cy="55" r="3.4"/>
-                <circle class="canteen__seat" cx="96" cy="55" r="3.4"/>
-
-                <!-- Table 2 -->
-                <rect class="canteen__table" x="114" y="44" width="36" height="22" rx="4"/>
-                <circle class="canteen__seat canteen__seat--cool" cx="132" cy="36" r="3.4"/>
-                <circle class="canteen__seat" cx="132" cy="74" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--cool" cx="106" cy="55" r="3.4"/>
-                <circle class="canteen__seat" cx="158" cy="55" r="3.4"/>
-
-                <!-- Table 3 -->
-                <rect class="canteen__table" x="176" y="44" width="36" height="22" rx="4"/>
-                <circle class="canteen__seat" cx="194" cy="36" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--lime" cx="194" cy="74" r="3.4"/>
-                <circle class="canteen__seat" cx="168" cy="55" r="3.4"/>
-                <circle class="canteen__seat" cx="220" cy="55" r="3.4"/>
-
-                <!-- Table 4 -->
-                <rect class="canteen__table" x="52" y="98" width="36" height="22" rx="4"/>
-                <circle class="canteen__seat canteen__seat--cool" cx="70" cy="90" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--cool" cx="70" cy="128" r="3.4"/>
-                <circle class="canteen__seat" cx="44" cy="109" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--cool" cx="96" cy="109" r="3.4"/>
-
-                <!-- Table 5 (socket) -->
-                <rect class="canteen__table canteen__table--socket" x="114" y="98" width="36" height="22" rx="4"/>
-                <circle class="canteen__seat canteen__seat--lime" cx="132" cy="90" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--lime" cx="132" cy="128" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--lime" cx="106" cy="109" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--lime" cx="158" cy="109" r="3.4"/>
-
-                <!-- Table 6 -->
-                <rect class="canteen__table" x="176" y="98" width="36" height="22" rx="4"/>
-                <circle class="canteen__seat" cx="194" cy="90" r="3.4"/>
-                <circle class="canteen__seat" cx="194" cy="128" r="3.4"/>
-                <circle class="canteen__seat canteen__seat--cool" cx="168" cy="109" r="3.4"/>
-                <circle class="canteen__seat" cx="220" cy="109" r="3.4"/>
-              </svg>
-              <span class="viz-tag">Erlang-3 · ZT-Poisson</span>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://github.com/gadicandra/SimulasiTPS" target="_blank" rel="noopener noreferrer">Canteen Seating Simulation</a></h3>
+              <span class="work-cat">Stochastic Modeling, Simulation</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Stochastic Modeling · Simulation</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://github.com/gadicandra/SimulasiTPS" target="_blank" rel="noopener noreferrer">Canteen Seating Simulation</a></h3>
-              <p class="card__desc">An in-browser agent-based discrete-event simulation modeling SGLC canteen seating dynamics.</p>
-              <p class="card__foot">JavaScript · HTML5 · CSS3</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>An in-browser agent-based discrete-event simulation modeling SGLC canteen seating dynamics.</p>
+            <p class="work-stack">JavaScript, HTML5, CSS3</p>
           </article>
 
-          <!-- Fraud detection -->
-          <article class="card" data-spotlight data-reveal style="--d:2">
-            <div class="card__visual viz-scatter" aria-hidden="true">
-              <svg viewBox="0 0 200 160">
-                <g class="scatter">
-                  <circle cx="22" cy="40" r="2"/><circle cx="40" cy="112" r="2"/><circle cx="58" cy="70" r="2"/><circle cx="34" cy="138" r="2"/>
-                  <circle cx="70" cy="28" r="2"/><circle cx="84" cy="96" r="2"/><circle cx="96" cy="52" r="2"/><circle cx="108" cy="130" r="2"/>
-                  <circle cx="120" cy="22" r="2"/><circle cx="132" cy="84" r="2"/><circle cx="146" cy="118" r="2"/><circle cx="156" cy="44" r="2"/>
-                  <circle cx="170" cy="96" r="2"/><circle cx="182" cy="140" r="2"/><circle cx="186" cy="24" r="2"/><circle cx="16" cy="88" r="2"/>
-                  <circle cx="64" cy="146" r="2"/><circle cx="118" cy="104" r="2"/><circle cx="150" cy="148" r="2"/><circle cx="48" cy="18" r="2"/>
-                </g>
-                <g class="flag"><circle class="flag__ring" cx="32" cy="48" r="9"/><circle cx="32" cy="48" r="2.6"/></g>
-                <g class="flag flag--2"><circle class="flag__ring" cx="172" cy="44" r="9"/><circle cx="172" cy="44" r="2.6"/></g>
-                <g class="flag flag--3"><circle class="flag__ring" cx="158" cy="138" r="9"/><circle cx="158" cy="138" r="2.6"/></g>
-              </svg>
-              <div class="ccard">
-                <div class="ccard__top">
-                  <span class="ccard__chip"></span>
-                  <svg class="ccard__nfc" viewBox="0 0 24 24"><path d="M8.5 14.5a3.5 3.5 0 0 0 0-5M12 17a7 7 0 0 0 0-10M15.5 19.5a10.5 10.5 0 0 0 0-15"/></svg>
-                </div>
-                <div class="ccard__num">•••• •••• •••• 4829</div>
-                <div class="ccard__bot">
-                  <span class="ccard__score">F1 · 0.95</span>
-                  <span class="ccard__brand"><i></i><i></i></span>
-                </div>
-              </div>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://drive.google.com/file/d/1MCPOWWT9YsRcQmdnUUGPd2TwEtHV7icO/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Credit Card Fraud Detection</a></h3>
+              <span class="work-cat">Data Mining, ML, KOMATIK UGM</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Data Mining · ML</span><span>KOMATIK UGM</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://drive.google.com/file/d/1MCPOWWT9YsRcQmdnUUGPd2TwEtHV7icO/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Credit Card Fraud Detection</a></h3>
-              <p class="card__desc">A big-data project that detects credit card fraud with an F1 score of 0.95.</p>
-              <p class="card__foot">Python · Scikit-Learn · Pandas · NumPy</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>A big-data project that detects credit card fraud with an F1 score of 0.95.</p>
+            <p class="work-stack">Python, Scikit-Learn, Pandas, NumPy</p>
           </article>
 
-          <!-- Record of Life -->
-          <article class="card" data-spotlight data-reveal>
-            <div class="card__visual viz-vinyl" aria-hidden="true">
-              <div class="vinyl"><span class="vinyl__label"></span></div>
-              <span class="vinyl__arm"></span>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://s.id/records" target="_blank" rel="noopener noreferrer">The Record of Life</a></h3>
+              <span class="work-cat">Web, Music</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Web · Music</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://s.id/records" target="_blank" rel="noopener noreferrer">The Record of Life</a></h3>
-              <p class="card__desc">A prototype landing page for my music album reviews.</p>
-              <p class="card__foot">HTML5 · CSS3 · JavaScript</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>A prototype landing page for my music album reviews.</p>
+            <p class="work-stack">HTML5, CSS3, JavaScript</p>
           </article>
 
-          <!-- Music bot -->
-          <article class="card" data-spotlight data-reveal style="--d:1">
-            <div class="card__visual viz-eq" aria-hidden="true">
-              <span class="viz-tag viz-tag--top">Now playing</span>
-              <div class="eq">
-                <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i>
-                <i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
-                <i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i>
-              </div>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://s.id/musicbot" target="_blank" rel="noopener noreferrer">Now Playing Bot</a></h3>
+              <span class="work-cat">Automation, X API</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Automation · X API</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://s.id/musicbot" target="_blank" rel="noopener noreferrer">Now Playing Bot</a></h3>
-              <p class="card__desc">A bot that tweets someone's recently played tracks to X, updating every quarter of an hour.</p>
-              <p class="card__foot">Python · X API</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>A bot that tweets someone's recently played tracks to X, updating every quarter of an hour.</p>
+            <p class="work-stack">Python, X API</p>
           </article>
 
-          <!-- Solar filters -->
-          <article class="card" data-spotlight data-reveal style="--d:2">
-            <div class="card__visual viz-solar" aria-hidden="true">
-              <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid meet">
-                <g class="sun">
-                  <circle cx="320" cy="46" r="16"/>
-                  <g class="sun__rays">
-                    <path d="M320 18v-8M320 82v-8M292 46h-8M356 46h-8M300 26l-6-6M346 72l-6-6M300 66l-6 6M346 20l-6 6"/>
-                  </g>
-                </g>
-                <g class="panel">
-                  <path class="panel__frame" d="M120 70 L230 70 L250 118 L100 118 Z"/>
-                  <path class="panel__cells" d="M156 70 L150 118 M193 70 L200 118 M110 94 L240 94"/>
-                  <path class="panel__leg" d="M175 118 L175 130"/>
-                </g>
-                <path class="river" d="M0 140 Q 25 132 50 140 T 100 140 T 150 140 T 200 140 T 250 140 T 300 140 T 350 140 T 400 140 T 450 140 T 500 140"/>
-                <path class="river river--2" d="M0 150 Q 25 144 50 150 T 100 150 T 150 150 T 200 150 T 250 150 T 300 150 T 350 150 T 400 150 T 450 150 T 500 150"/>
-              </svg>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><a href="https://drive.google.com/file/d/1wmLtLAypO70bq4ecaTXpkW-G1G1V_R75/view?usp=sharing" target="_blank" rel="noopener noreferrer">Solar-Powered River Filters</a></h3>
+              <span class="work-cat">Environmental Engineering, SUTD</span>
             </div>
-            <div class="card__body">
-              <div class="card__meta"><span>Environmental Engineering</span><span>SUTD</span></div>
-              <h3 class="card__title"><a class="card__link" href="https://drive.google.com/file/d/1wmLtLAypO70bq4ecaTXpkW-G1G1V_R75/view?usp=sharing" target="_blank" rel="noopener noreferrer">Solar-Powered River Filters</a></h3>
-              <p class="card__desc">Designed a solar panel system to power waste filters across the Code River, on a budget of around 11M+.</p>
-              <p class="card__foot">Renewable Energy · System Design</p>
-            </div>
-            <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <p>Designed a solar panel system to power waste filters across the Code River, on a budget of around 11M+.</p>
+            <p class="work-stack">Renewable Energy, System Design</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section experience" id="experience" aria-labelledby="xp-title">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal><span>03</span>Experience</p>
-          <h2 class="h2" id="xp-title" data-reveal>Where I've <em>led</em> and learned.</h2>
-        </header>
+    <section class="section" id="experience" aria-labelledby="xp-heading">
+      <div class="wrap">
+        <h2 id="xp-heading">Where I've led and learned</h2>
 
-        <ol class="xp" id="xp-list">
-          <li class="xp__item" data-reveal>
-            <p class="xp__date">Jun – Jul 2026</p>
-            <div class="xp__main">
-              <h3 class="xp__role">International Student Buddy &amp; Liaison Officer</h3>
-              <p class="xp__org">ASEAN University Network · AUN × UGM × NTU</p>
-              <ul class="xp__points">
+        <ol class="xp-list" id="xp-list">
+          <li class="xp-item">
+            <div class="xp-date">Jun – Jul 2026</div>
+            <div class="xp-body">
+              <h3>International Student Buddy &amp; Liaison Officer</h3>
+              <p class="xp-org">ASEAN University Network (AUN × UGM × NTU)</p>
+              <ul>
                 <li>Accompanied 80+ international ASEAN college students through an engineering summer course.</li>
                 <li>Managed every student on field trips to solar panel installations and plastic recycling centers.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>80+</strong><span>international students</span></p>
           </li>
 
-          <li class="xp__item" data-reveal>
-            <p class="xp__date">May – Jun 2026</p>
-            <div class="xp__main">
-              <h3 class="xp__role">English &amp; Indonesian Tutor</h3>
-              <p class="xp__org">Gradient</p>
-              <ul class="xp__points">
+          <li class="xp-item">
+            <div class="xp-date">May – Jun 2026</div>
+            <div class="xp-body">
+              <h3>English &amp; Indonesian Tutor</h3>
+              <p class="xp-org">Gradient</p>
+              <ul>
                 <li>Taught 100+ students across subjects in English and Indonesian literacy.</li>
                 <li>Quality-checked all course materials to make sure they were correct and accurate.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>100+</strong><span>students taught</span></p>
           </li>
 
-          <li class="xp__item" data-reveal>
-            <p class="xp__date">Jul 2025</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Course Instructor, Artificial Intelligence <span class="xp__tag">Volunteer</span></h3>
-              <p class="xp__org">University of Malaya</p>
-              <ul class="xp__points">
+          <li class="xp-item">
+            <div class="xp-date">Jul 2025</div>
+            <div class="xp-body">
+              <h3>Course Instructor, Artificial Intelligence (Volunteer)</h3>
+              <p class="xp-org">University of Malaya</p>
+              <ul>
                 <li>Selected as a guest speaker to present material on artificial intelligence and our award-winning project.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>Guest</strong><span>speaker</span></p>
           </li>
 
-          <li class="xp__item" data-reveal>
-            <p class="xp__date">Jun – Aug 2025</p>
-            <div class="xp__main">
-              <h3 class="xp__role">International Student Buddy, GREENS</h3>
-              <p class="xp__org">ASEAN University Network</p>
-              <ul class="xp__points">
+          <li class="xp-item">
+            <div class="xp-date">Jun – Aug 2025</div>
+            <div class="xp-body">
+              <h3>International Student Buddy, GREENS</h3>
+              <p class="xp-org">ASEAN University Network</p>
+              <ul>
                 <li>Accompanied 60+ international ASEAN college students through an engineering summer course.</li>
                 <li>Managed every student on field trips to environmental waste processing sites and cultural spots.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>60+</strong><span>international students</span></p>
           </li>
 
-          <li class="xp__item" data-reveal>
-            <p class="xp__date">Jan 2025 – Present</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Scholar</h3>
-              <p class="xp__org">Tanoto Foundation · TELADAN</p>
-              <ul class="xp__points">
+          <li class="xp-item">
+            <div class="xp-date">Jan 2025 – Present</div>
+            <div class="xp-body">
+              <h3>Scholar</h3>
+              <p class="xp-org">Tanoto Foundation (TELADAN)</p>
+              <ul>
                 <li>Named Best Male Scholar of the program and reached the Top 10 in the Portfolio Website category.</li>
                 <li>Two-time National Top 10 Scholar, highlighted for punctuality and activeness (The Falcon).</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>2× Top 10</strong><span>national scholar</span></p>
           </li>
 
-          <li class="xp__item" data-reveal>
-            <p class="xp__date">Jan 2025 – Present</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Workshop Staff</h3>
-              <p class="xp__org">KMTETI FT UGM</p>
-              <ul class="xp__points">
+          <li class="xp-item">
+            <div class="xp-date">Jan 2025 – Present</div>
+            <div class="xp-body">
+              <h3>Workshop Staff</h3>
+              <p class="xp-org">KMTETI FT UGM</p>
+              <ul>
                 <li>Led, managed and executed the entire open recruitment phase for 200+ participants.</li>
                 <li>Planned and coordinated the Image Processing Workshop for 60+ members with a professional mentor.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>200+</strong><span>recruitment participants</span></p>
           </li>
 
-          <li class="xp__item" data-reveal>
-            <p class="xp__date">Jan – Dec 2025</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Staff, External &amp; Networking</h3>
-              <p class="xp__org">Tanoto Scholars Association UGM</p>
-              <ul class="xp__points">
+          <li class="xp-item">
+            <div class="xp-date">Jan – Dec 2025</div>
+            <div class="xp-body">
+              <h3>Staff, External &amp; Networking</h3>
+              <p class="xp-org">Tanoto Scholars Association UGM</p>
+              <ul>
                 <li>Named 2025 Staff of the Year, highlighted for leading the association's first alumni talk show, which reached 100% of its KPI.</li>
                 <li>Handled external communications and worked across programs (listed under Education).</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>100%</strong><span>KPI reached</span></p>
           </li>
 
-          <li class="xp__item" data-reveal>
-            <p class="xp__date">Jan 2025</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Environmental Engineer <span class="xp__tag">Volunteer</span></h3>
-              <p class="xp__org">Singapore University of Technology and Design (SUTD)</p>
-              <ul class="xp__points">
+          <li class="xp-item">
+            <div class="xp-date">Jan 2025</div>
+            <div class="xp-body">
+              <h3>Environmental Engineer (Volunteer)</h3>
+              <p class="xp-org">Singapore University of Technology and Design (SUTD)</p>
+              <ul>
                 <li>Designed a solar panel system to power waste filters across the Code River, on a budget of around 11M+.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>11M+</strong><span>project budget</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Dec 2024 – Present</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Data Mining &amp; Artificial Intelligence</h3>
-              <p class="xp__org">KOMATIK UGM</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Dec 2024 – Present</div>
+            <div class="xp-body">
+              <h3>Data Mining &amp; Artificial Intelligence</h3>
+              <p class="xp-org">KOMATIK UGM</p>
+              <ul>
                 <li>Worked with accomplished collaborators on data analysis, specifically big data processing.</li>
                 <li>Built a credit card fraud detection project for real-life implementation achieving an F1 score of 0.95.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>0.95</strong><span>F1 score</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Oct 2024 – Jul 2025</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Multimedia</h3>
-              <p class="xp__org">Technocorner</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Oct 2024 – Jul 2025</div>
+            <div class="xp-body">
+              <h3>Multimedia</h3>
+              <p class="xp-org">Technocorner</p>
+              <ul>
                 <li>Managed the camera and media equipment used during Technocorner, with 900+ participants.</li>
                 <li>Ran livestreams of competitions across Technocorner, mostly robotics.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>900+</strong><span>participants</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Oct 2024 – May 2025</p>
-            <div class="xp__main">
-              <h3 class="xp__role">E-Sports Technician</h3>
-              <p class="xp__org">Find IT! UGM</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Oct 2024 – May 2025</div>
+            <div class="xp-body">
+              <h3>E-Sports Technician</h3>
+              <p class="xp-org">Find IT! UGM</p>
+              <ul>
                 <li>Handled all technical needs and livestreaming for Find IT! e-sports competitions with 2,900+ participants.</li>
                 <li>Built and managed a Discord server for players to coordinate and announce matches.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>2,900+</strong><span>participants</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Oct – Dec 2024</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Event Staff, KPU KMTETI</h3>
-              <p class="xp__org">KMTETI FT UGM</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Oct – Dec 2024</div>
+            <div class="xp-body">
+              <h3>Event Staff, KPU KMTETI</h3>
+              <p class="xp-org">KMTETI FT UGM</p>
+              <ul>
                 <li>Created the theme, rundown and plans for the entire election of KMTETI's leader.</li>
                 <li>Ran both offline and online ceremonies with 300+ students participating.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>300+</strong><span>students</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Oct 2024 – Present</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Debating Member</h3>
-              <p class="xp__org">Gadjah Mada Debating Society</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Oct 2024 – Present</div>
+            <div class="xp-body">
+              <h3>Debating Member</h3>
+              <p class="xp-org">Gadjah Mada Debating Society</p>
+              <ul>
                 <li>Built a strong debating environment with fellow debaters that sharpens critical thinking.</li>
                 <li>Formed a debate team that took 1st place at a national debating championship right away.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>1st</strong><span>national championship</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Sep – Dec 2024</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Security, ENFORIAN Awarding Night</h3>
-              <p class="xp__org">Department of Electrical &amp; Information Engineering, FT UGM</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Sep – Dec 2024</div>
+            <div class="xp-body">
+              <h3>Security, ENFORIAN Awarding Night</h3>
+              <p class="xp-org">Department of Electrical &amp; Information Engineering, FT UGM</p>
+              <ul>
                 <li>Secured the venue so every performance and award went on without any difficulties.</li>
                 <li>Controlled the queue flow for all 600+ audience members.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>600+</strong><span>attendees</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Aug – Sep 2024</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Secretary, Action Plan</h3>
-              <p class="xp__org">PIONIR Gadjah Mada</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Aug – Sep 2024</div>
+            <div class="xp-body">
+              <h3>Secretary, Action Plan</h3>
+              <p class="xp-org">PIONIR Gadjah Mada</p>
+              <ul>
                 <li>Managed and co-wrote the group's letter of responsibility and action plan proposal.</li>
                 <li>Wrote a news article on the action plan at a mosque, which taught 60+ children about sustainability.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>60+</strong><span>children reached</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Jan – Mar 2024</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Spelling Bee Jury</h3>
-              <p class="xp__org">The Debate Club</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Jan – Mar 2024</div>
+            <div class="xp-body">
+              <h3>Spelling Bee Jury</h3>
+              <p class="xp-org">The Debate Club</p>
+              <ul>
                 <li>Judged every participant from the eliminations to the grand final and determined the winner.</li>
                 <li>Pronounced the words for all 200+ Spelling Bee participants.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>200+</strong><span>participants</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Jul 2022 – Jul 2024</p>
-            <div class="xp__main">
-              <h3 class="xp__role">President</h3>
-              <p class="xp__org">The Debate Club</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Jul 2022 – Jul 2024</div>
+            <div class="xp-body">
+              <h3>President</h3>
+              <p class="xp-org">The Debate Club</p>
+              <ul>
                 <li>Restructured the club after COVID-19, growing its activity tenfold.</li>
                 <li>Built competitive debate teams that won 2+ championships within a few months.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>10×</strong><span>activity growth</span></p>
           </li>
 
-          <li class="xp__item" data-reveal data-extra>
-            <p class="xp__date">Jan 2021 – Present</p>
-            <div class="xp__main">
-              <h3 class="xp__role">Streaming Team</h3>
-              <p class="xp__org">Place of Worship</p>
-              <ul class="xp__points">
+          <li class="xp-item" data-extra>
+            <div class="xp-date">Jan 2021 – Present</div>
+            <div class="xp-body">
+              <h3>Streaming Team</h3>
+              <p class="xp-org">Place of Worship</p>
+              <ul>
                 <li>Create content for the worship livestreams on a YouTube channel with 6,000+ subscribers.</li>
                 <li>Operate a professional camera for the livestream and for 200+ in-person worshippers.</li>
               </ul>
             </div>
-            <p class="xp__metric"><strong>6,000+</strong><span>YouTube subscribers</span></p>
           </li>
         </ol>
 
-        <div class="xp__actions">
-          <button class="btn btn--ghost xp__toggle" type="button" aria-controls="xp-list" aria-expanded="false" hidden>
-            <span class="xp__toggle-label">Show all 18 roles</span>
-            <svg class="btn__icon btn__icon--down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
+        <div class="xp-actions">
+          <button class="btn-secondary xp-toggle" type="button" aria-controls="xp-list" aria-expanded="false">Show all 18 roles</button>
         </div>
       </div>
     </section>
 
-    <!-- ============ RECOGNITION ============ -->
-    <section class="section recognition" id="recognition" aria-labelledby="rec-title">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal><span>04</span>Recognition</p>
-          <h2 class="h2" id="rec-title" data-reveal>Awards, honors &amp; <em>certifications</em>.</h2>
-        </header>
+    <section class="section" id="recognition" aria-labelledby="rec-heading">
+      <div class="wrap">
+        <h2 id="rec-heading">Awards, honors &amp; certifications</h2>
 
-        <ul class="honors">
-          <li class="honor" data-spotlight data-reveal>
-            <span class="honor__kicker">Tanoto Foundation</span>
-            <p class="honor__title">Best Male Scholar</p>
-            <p class="honor__desc">Top scholar of the program, plus a Top 10 finish in its Portfolio Website category.</p>
-          </li>
-          <li class="honor" data-spotlight data-reveal style="--d:1">
-            <span class="honor__kicker">Tanoto Foundation</span>
-            <p class="honor__title">2× Top 10 Scholar</p>
-            <p class="honor__desc">Recognized twice, with a highlight in punctuality and activeness (The Falcon).</p>
-          </li>
-          <li class="honor" data-spotlight data-reveal style="--d:2">
-            <span class="honor__kicker">Tanoto Scholars Association UGM</span>
-            <p class="honor__title">2025 Staff of the Year</p>
-            <p class="honor__desc">Led the association's first alumni talk show, which reached 100% of its KPI.</p>
-          </li>
-        </ul>
-
-        <div class="rec__block">
-          <h3 class="h3" data-reveal>Honors &amp; awards <span class="count">07</span></h3>
-          <ol class="awards">
-            <li class="award" data-reveal>
-              <span class="award__place">2nd</span>
-              <span class="award__name">Innovation Competition</span>
-              <span class="award__org">KMTETI FT UGM</span>
-              <span class="award__date">Nov 2025</span>
-            </li>
-            <li class="award award--gold" data-reveal>
-              <span class="award__place">1st</span>
-              <span class="award__name">AI Project Competition</span>
-              <span class="award__org">KMTETI FT UGM</span>
-              <span class="award__date">Jul 2025</span>
-            </li>
-            <li class="award" data-reveal>
-              <span class="award__place">2nd</span>
-              <span class="award__name">IoT Project Competition</span>
-              <span class="award__org">KMTETI FT UGM</span>
-              <span class="award__date">Jul 2025</span>
-            </li>
-            <li class="award" data-reveal>
-              <span class="award__place">3rd</span>
-              <span class="award__name">English Debate Championship</span>
-              <span class="award__org">UIN Sunan Kalijaga</span>
-              <span class="award__date">Nov 2024</span>
-            </li>
-            <li class="award award--gold" data-reveal>
-              <span class="award__place">1st</span>
-              <span class="award__name">English Debate Championship</span>
-              <span class="award__org">UAD Farmasi Festival Debate</span>
-              <span class="award__date">Nov 2023</span>
-            </li>
-            <li class="award award--gold" data-reveal>
-              <span class="award__place">Best</span>
-              <span class="award__name">Best Speaker, English Debate</span>
-              <span class="award__org">UAD Farmasi Festival Debate</span>
-              <span class="award__date">Nov 2023</span>
-            </li>
-            <li class="award" data-reveal>
-              <span class="award__place">Pre-SF</span>
-              <span class="award__name">Pre-Semifinalist, English Debate</span>
-              <span class="award__org">JDF Detour</span>
-              <span class="award__date">Jul 2023</span>
-            </li>
+        <div class="rec-group">
+          <h3>Honors &amp; awards</h3>
+          <ol class="simple-list">
+            <li><span>2nd — Innovation Competition</span><span>KMTETI FT UGM, Nov 2025</span></li>
+            <li><span>1st — AI Project Competition</span><span>KMTETI FT UGM, Jul 2025</span></li>
+            <li><span>2nd — IoT Project Competition</span><span>KMTETI FT UGM, Jul 2025</span></li>
+            <li><span>3rd — English Debate Championship</span><span>UIN Sunan Kalijaga, Nov 2024</span></li>
+            <li><span>1st — English Debate Championship</span><span>UAD Farmasi Festival Debate, Nov 2023</span></li>
+            <li><span>Best Speaker, English Debate</span><span>UAD Farmasi Festival Debate, Nov 2023</span></li>
+            <li><span>Pre-Semifinalist, English Debate</span><span>JDF Detour, Jul 2023</span></li>
           </ol>
         </div>
 
-        <div class="rec__block">
-          <h3 class="h3" data-reveal>Licenses &amp; certifications <span class="count">14</span></h3>
-          <ul class="certs">
-            <li class="cert cert--feature" data-reveal>
-              <span class="cert__issuer">Amazon Web Services</span>
-              <span class="cert__name">AWS Certified AI Practitioner</span>
-              <span class="cert__date">Oct 2026</span>
-            </li>
-            <li class="cert cert--feature" data-reveal style="--d:1">
-              <span class="cert__issuer">DataCamp</span>
-              <span class="cert__name">Associate Data Analyst</span>
-              <span class="cert__date">Jul 2026</span>
-            </li>
-            <li class="cert" data-reveal style="--d:2">
-              <span class="cert__issuer">Cisco Networking Academy</span>
-              <span class="cert__name">CCNA: Introduction to Networks</span>
-              <span class="cert__date">Jun 2026</span>
-            </li>
-            <li class="cert" data-reveal>
-              <span class="cert__issuer">DataCamp</span>
-              <span class="cert__name">Deep Learning &amp; Statsmodels in Python</span>
-              <span class="cert__date">May 2026</span>
-            </li>
-            <li class="cert" data-reveal style="--d:1">
-              <span class="cert__issuer">KMTETI FT UGM</span>
-              <span class="cert__name">MATLAB &amp; Simulink</span>
-              <span class="cert__date">May 2026</span>
-            </li>
-            <li class="cert" data-reveal style="--d:2">
-              <span class="cert__issuer">KMTETI FT UGM</span>
-              <span class="cert__name">Web Development 2</span>
-              <span class="cert__date">May 2026</span>
-            </li>
-            <li class="cert" data-reveal>
-              <span class="cert__issuer">KMTETI FT UGM</span>
-              <span class="cert__name">Proteus</span>
-              <span class="cert__date">May 2026</span>
-            </li>
-            <li class="cert" data-reveal style="--d:1">
-              <span class="cert__issuer">Samsung Indonesia</span>
-              <span class="cert__name">Top 40 Project Finalist, AI-IoT Samsung Innovation Campus</span>
-              <span class="cert__date">Jan 2025</span>
-            </li>
-            <li class="cert" data-reveal style="--d:2">
-              <span class="cert__issuer">KMTETI FT UGM</span>
-              <span class="cert__name">Web Development 1</span>
-              <span class="cert__date">Dec 2024</span>
-            </li>
-            <li class="cert" data-reveal>
-              <span class="cert__issuer">KMTETI FT UGM</span>
-              <span class="cert__name">Data Science</span>
-              <span class="cert__date">Dec 2024</span>
-            </li>
-            <li class="cert" data-reveal style="--d:1">
-              <span class="cert__issuer">KMTETI FT UGM</span>
-              <span class="cert__name">Internet of Things</span>
-              <span class="cert__date">Dec 2024</span>
-            </li>
-            <li class="cert" data-reveal style="--d:2">
-              <span class="cert__issuer">KMTETI FT UGM</span>
-              <span class="cert__name">Artificial Intelligence</span>
-              <span class="cert__date">Dec 2024</span>
-            </li>
-            <li class="cert" data-reveal>
-              <span class="cert__issuer">KMTETI FT UGM</span>
-              <span class="cert__name">Image Processing</span>
-              <span class="cert__date">Dec 2024</span>
-            </li>
-            <li class="cert" data-reveal style="--d:1">
-              <span class="cert__issuer">Real Equivalent English</span>
-              <span class="cert__name">TOEFL ITP · 637 / 677</span>
-              <span class="cert__date">ID IORE 102023-157</span>
-            </li>
+        <div class="rec-group">
+          <h3>Licenses &amp; certifications</h3>
+          <ul class="simple-list">
+            <li><span>AWS Certified AI Practitioner</span><span>Amazon Web Services, Oct 2026</span></li>
+            <li><span>Associate Data Analyst</span><span>DataCamp, Jul 2026</span></li>
+            <li><span>CCNA: Introduction to Networks</span><span>Cisco Networking Academy, Jun 2026</span></li>
+            <li><span>Deep Learning &amp; Statsmodels in Python</span><span>DataCamp, May 2026</span></li>
+            <li><span>MATLAB &amp; Simulink</span><span>KMTETI FT UGM, May 2026</span></li>
+            <li><span>Web Development 2</span><span>KMTETI FT UGM, May 2026</span></li>
+            <li><span>Proteus</span><span>KMTETI FT UGM, May 2026</span></li>
+            <li><span>Top 40 Project Finalist, AI-IoT Samsung Innovation Campus</span><span>Samsung Indonesia, Jan 2025</span></li>
+            <li><span>Web Development 1</span><span>KMTETI FT UGM, Dec 2024</span></li>
+            <li><span>Data Science</span><span>KMTETI FT UGM, Dec 2024</span></li>
+            <li><span>Internet of Things</span><span>KMTETI FT UGM, Dec 2024</span></li>
+            <li><span>Artificial Intelligence</span><span>KMTETI FT UGM, Dec 2024</span></li>
+            <li><span>Image Processing</span><span>KMTETI FT UGM, Dec 2024</span></li>
+            <li><span>TOEFL ITP 637 / 677 (ID IORE 102023-157)</span><span>Real Equivalent English</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============ EDUCATION ============ -->
-    <section class="section education" id="education" aria-labelledby="edu-title">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal><span>05</span>Education</p>
-          <h2 class="h2" id="edu-title" data-reveal>Always <em>learning</em>, on and off campus.</h2>
-        </header>
+    <section class="section" id="education" aria-labelledby="edu-heading">
+      <div class="wrap">
+        <h2 id="edu-heading">Always learning, on and off campus</h2>
 
-        <div class="edu">
-          <article class="edu__card edu__card--main" data-spotlight data-reveal>
-            <div class="edu__top">
-              <div>
-                <p class="edu__kicker">2024 – Present</p>
-                <h3 class="edu__school">Universitas Gadjah Mada</h3>
-                <p class="edu__degree">Bachelor's degree, Information Technology</p>
-              </div>
+        <div class="edu-block">
+          <h3>Universitas Gadjah Mada</h3>
+          <p class="edu-meta">Bachelor's degree, Information Technology (2024 – Present)</p>
+
+          <div class="edu-cols">
+            <div>
+              <h4>Campus roles</h4>
+              <ul class="simple-list">
+                <li><span>Assistant Prof</span><span>Ongoing</span></li>
+                <li><span>HR Vice President, Night Login</span><span>Ongoing</span></li>
+                <li><span>Calculus Tutor</span><span>Jul – Dec 2025</span></li>
+                <li><span>PR Staff, IEEE LOOP Academy</span><span>Aug – Oct 2025</span></li>
+              </ul>
             </div>
-
-            <div class="edu__cols">
-              <div>
-                <h4 class="edu__label">Campus roles</h4>
-                <ul class="edu__list">
-                  <li><span>Assistant Prof</span><span>Ongoing</span></li>
-                  <li><span>HR Vice President, Night Login</span><span>Ongoing</span></li>
-                  <li><span>Calculus Tutor</span><span>Jul – Dec 2025</span></li>
-                  <li><span>PR Staff, IEEE LOOP Academy</span><span>Aug – Oct 2025</span></li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="edu__label">Tanoto Scholars Association</h4>
-                <ul class="edu__list">
-                  <li><span>Logistics Staff, Geodipa Company Visit</span><span>Nov – Dec 2025</span></li>
-                  <li><span>Security Sub-coordinator, TSP Fun Run</span><span>May – Nov 2025</span></li>
-                  <li><span>PR &amp; Publications Coordinator, TELADAN Scholars Talk</span><span>Jul – Sep 2025</span></li>
-                  <li><span>Event Coordinator, TELADAN Socialization</span><span>Jul – Sep 2025</span></li>
-                  <li><span>PR Coordinator, Benchmark with TSA UB</span><span>May – Jun 2025</span></li>
-                  <li><span>PR Staff, TSA Club</span><span>Apr – May 2025</span></li>
-                  <li><span>Lead Coordinator, NGOBRAL</span><span>Mar – Apr 2025</span></li>
-                </ul>
-              </div>
+            <div>
+              <h4>Tanoto Scholars Association</h4>
+              <ul class="simple-list">
+                <li><span>Logistics Staff, Geodipa Company Visit</span><span>Nov – Dec 2025</span></li>
+                <li><span>Security Sub-coordinator, TSP Fun Run</span><span>May – Nov 2025</span></li>
+                <li><span>PR &amp; Publications Coordinator, TELADAN Scholars Talk</span><span>Jul – Sep 2025</span></li>
+                <li><span>Event Coordinator, TELADAN Socialization</span><span>Jul – Sep 2025</span></li>
+                <li><span>PR Coordinator, Benchmark with TSA UB</span><span>May – Jun 2025</span></li>
+                <li><span>PR Staff, TSA Club</span><span>Apr – May 2025</span></li>
+                <li><span>Lead Coordinator, NGOBRAL</span><span>Mar – Apr 2025</span></li>
+              </ul>
             </div>
-          </article>
+          </div>
+        </div>
 
-          <article class="edu__card" data-spotlight data-reveal style="--d:1">
-            <p class="edu__kicker">Nov 2026 · Exchange</p>
-            <h3 class="edu__school">Sakura Science Program</h3>
-            <ul class="edu__unis">
-              <li><span>Shizuoka University</span><span>Hamamatsu, Japan</span></li>
-            </ul>
-          </article>
-
-          <article class="edu__card" data-spotlight data-reveal style="--d:2">
-            <p class="edu__kicker">Aug – Sep 2026 · Exchange</p>
-            <h3 class="edu__school">Sawasdee Thailand Exchange Program</h3>
-            <ul class="edu__unis">
-              <li><span>Mahidol University</span><span>Thailand</span></li>
-              <li><span>Kasetsart University</span><span>Thailand</span></li>
-            </ul>
-          </article>
+        <div class="edu-block">
+          <h3>Exchange programs</h3>
+          <ul class="simple-list">
+            <li><span>Sakura Science Program — Shizuoka University (Hamamatsu, Japan)</span><span>Nov 2026</span></li>
+            <li><span>Sawasdee Thailand Exchange Program — Mahidol University &amp; Kasetsart University (Thailand)</span><span>Aug – Sep 2026</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact__glow" aria-hidden="true"></div>
-      <div class="container contact__inner">
-        <p class="eyebrow" data-reveal><span>06</span>Contact</p>
-        <h2 class="contact__title" id="contact-title" data-reveal>Let's build something <em>together</em>.</h2>
-        <p class="contact__sub" data-reveal>Have a project, a role, or a debate motion in mind? My inbox is open.</p>
-
-        <div class="contact__actions" data-reveal>
-          <a class="contact__email" href="mailto:965arnold@gmail.com">
-            965arnold@gmail.com
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-          <div class="contact__buttons">
-            <button class="btn btn--ghost" type="button" data-copy="965arnold@gmail.com" data-magnetic>
-              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-              <span data-copy-label>Copy email</span>
-            </button>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/arnoldgbs" target="_blank" rel="noopener noreferrer" data-magnetic>
-              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v10M6 5.5v.01M10 19v-6a3 3 0 0 1 6 0v6M10 13v6"/></svg>
-              LinkedIn
-            </a>
-          </div>
+    <section class="section contact" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap narrow">
+        <h2 id="contact-heading">Let's build something together</h2>
+        <p>Have a project, a role, or a debate motion in mind? My inbox is open.</p>
+        <div class="contact-links">
+          <a class="contact-email" href="mailto:965arnold@gmail.com">965arnold@gmail.com</a>
+          <button class="btn-secondary" type="button" data-copy="965arnold@gmail.com">Copy email</button>
+          <a class="btn-secondary" href="https://www.linkedin.com/in/arnoldgbs" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p>© <span data-year>2026</span> Arnold G. B. Situmorang</p>
-      <p>Based in Yogyakarta, Indonesia</p>
-      <a class="footer__top" href="#top">Back to top ↑</a>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span data-year>2026</span> Arnold G. B. Situmorang, Yogyakarta, Indonesia</p>
+      <a href="#top">Back to top</a>
     </div>
-    <div class="footer__word" aria-hidden="true">Arnold</div>
   </footer>
 
   <p class="sr-only" aria-live="polite" data-live></p>
