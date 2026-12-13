@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>
+    document.documentElement.classList.add('js');
     try {
       if (localStorage.getItem('arnold_v2_theme') === 'dark') {
         document.documentElement.classList.add('dark');
@@ -38,6 +39,25 @@
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="bg-stage" aria-hidden="true">
+    <svg class="bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="bg-waves" id="bg-waves">
+        <path class="bg-wave"/>
+        <path class="bg-wave bg-wave--alt"/>
+        <path class="bg-wave"/>
+        <path class="bg-wave bg-wave--alt"/>
+        <path class="bg-wave"/>
+        <path class="bg-wave bg-wave--alt"/>
+      </g>
+      <g class="bg-orbit" id="bg-orbit" transform="translate(1120 260)">
+        <circle class="bg-orbit__outer" cx="0" cy="0" r="250"/>
+        <circle class="bg-orbit__inner" cx="0" cy="0" r="155"/>
+        <path class="bg-orbit__axes" d="M-300 0H-36M36 0H300M0 -300V-36M0 36V300"/>
+        <circle class="bg-orbit__core" cx="0" cy="0" r="5"/>
+      </g>
+    </svg>
+  </div>
 
   <header class="site-header">
     <div class="wrap header-inner">
