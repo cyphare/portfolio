@@ -16,6 +16,15 @@
     mobileNav.querySelectorAll('a').forEach((a) => {
       a.addEventListener('click', () => setOpen(false));
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) {
+        setOpen(false);
+        menuToggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 821px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
   }
 
   /* Experience: show all 18 roles toggle */

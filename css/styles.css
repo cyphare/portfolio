@@ -59,15 +59,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .skip-link:focus { transform: none; }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .wrap {
   width: 100%;
   max-width: var(--wrap);
   margin-inline: auto;
   padding-inline: var(--pad);
 }
-.narrow {
-  max-width: 760px;
-  margin-inline: 0;
+.narrow > * {
+  max-width: 68ch;
 }
 
 /* Header */
@@ -211,6 +216,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px 48px;
 }
+.work-item:first-child {
+  grid-column: 1 / -1;
+}
+.work-item:first-child p {
+  max-width: 68ch;
+}
 .work-item {
   display: flex;
   flex-direction: column;
@@ -344,9 +355,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--ink-soft);
   font-size: 14.5px;
 }
+.edu-cols .simple-list li {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
 
 @media (max-width: 700px) {
   .edu-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .simple-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
 }
 
 /* Contact & Footer */
