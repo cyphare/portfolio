@@ -1,8 +1,157 @@
 (() => {
   'use strict';
 
-  /* Theme toggle (defaults to white) */
   const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const getMaxScroll = () => Math.max(0, root.scrollHeight - window.innerHeight);
+
+  /* Natural multi-depth organic shape field on canvas */
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+  let dpr = 1;
+
+  /* Deterministic PRNG + Golden-ratio quasi-random scatter for organic, non-clumping layout */
+  let seed = 42197;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  const SHAPE_COUNT = 88;
+  const PHI = 0.61803398875;
+  const shapes = [];
+
+  for (let i = 0; i < SHAPE_COUNT; i++) {
+    /* Quasi-random 2D distribution with slight organic jitter */
+    const ux = ((i * PHI) % 1 + (rand() - 0.5) * 0.08 + 1) % 1;
+    const uy = (((i + 0.5) / SHAPE_COUNT) + (rand() - 0.5) * 0.06 + 1) % 1;
+
+    /* Natural power-law size distribution: many small seeds/pebbles, some medium stones, few soft anchors */
+    const tier = rand();
+    const radius = tier < 0.56
+      ? 4 + rand() * 10
+      : tier < 0.88
+        ? 15 + rand() * 24
+        : 44 + rand() * 48;
+
+    /* Depth plane determines parallax speed & softness */
+    const depth = tier < 0.56 ? 0.12 + rand() * 0.1 : tier < 0.88 ? 0.22 + rand() * 0.14 : 0.34 + rand() * 0.14;
+    const kind = i % 5; /* 0: organic pebble, 1: soft capsule, 2: botanical oval, 3: hollow ring, 4: rounded stone */
+    const greenTint = i % 2 === 0;
+    const baseAlpha = tier < 0.56 ? 0.042 + rand() * 0.025 : tier < 0.88 ? 0.036 + rand() * 0.022 : 0.028 + rand() * 0.018;
+
+    /* Precompute smooth organic pebble contour vertices */
+    const lobesA = 0.1 + rand() * 0.12;
+    const lobesB = 0.06 + rand() * 0.09;
+    const phaseA = rand() * Math.PI * 2;
+    const phaseB = rand() * Math.PI * 2;
+    const stretch = 0.76 + rand() * 0.42;
+    const pts = [];
+    const steps = 18;
+    for (let s = 0; s < steps; s++) {
+      const a = (s / steps) * Math.PI * 2;
+      const r = radius * (1 + lobesA * Math.sin(2 * a + phaseA) + lobesB * Math.cos(3 * a + phaseB));
+      pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r * stretch });
+    }
+
+    shapes.push({
+      ux,
+      uy,
+      radius,
+      depth,
+      kind,
+      greenTint,
+      baseAlpha,
+      rot0: rand() * Math.PI * 2,
+      rotSpeed: (rand() - 0.5) * 0.0014,
+      swayAmp: 10 + rand() * 28,
+      swayFreq: 0.0007 + rand() * 0.0011,
+      swayPhase: rand() * Math.PI * 2,
+      pts
+    });
+  }
+
+  const drawSmoothClosed = (pts) => {
+    const len = pts.length;
+    const mx0 = (pts[len - 1].x + pts[0].x) * 0.5;
+    const my0 = (pts[len - 1].y + pts[0].y) * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(mx0, my0);
+    for (let i = 0; i < len; i++) {
+      const p = pts[i];
+      const next = pts[(i + 1) % len];
+      ctx.quadraticCurveTo(p.x, p.y, (p.x + next.x) * 0.5, (p.y + next.y) * 0.5);
+    }
+    ctx.closePath();
+  };
+
+  const renderBg = (scrollY) => {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, vw, vh);
+    const isDark = root.classList.contains('dark');
+    const margin = 130;
+    const spanX = vw + margin * 2;
+    const spanY = vh + margin * 2;
+
+    for (let i = 0; i < shapes.length; i++) {
+      const s = shapes[i];
+      const sway = Math.sin(scrollY * s.swayFreq + s.swayPhase) * s.swayAmp;
+      const x = ((s.ux * spanX + sway) % spanX + spanX) % spanX - margin;
+      const y = ((s.uy * spanY - scrollY * s.depth) % spanY + spanY) % spanY - margin;
+      const rot = s.rot0 + scrollY * s.rotSpeed;
+
+      const alpha = isDark ? s.baseAlpha * 1.18 : s.baseAlpha;
+      const color = isDark
+        ? (s.greenTint ? `rgba(107, 191, 142, ${alpha.toFixed(4)})` : `rgba(242, 242, 242, ${(alpha * 0.72).toFixed(4)})`)
+        : (s.greenTint ? `rgba(31, 77, 54, ${alpha.toFixed(4)})` : `rgba(20, 24, 21, ${(alpha * 0.65).toFixed(4)})`);
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+
+      if (s.kind === 0 || s.kind === 4) {
+        drawSmoothClosed(s.pts);
+        ctx.fillStyle = color;
+        ctx.fill();
+      } else if (s.kind === 1) {
+        const w = s.radius * 1.65;
+        const h = s.radius * 0.82;
+        ctx.beginPath();
+        ctx.roundRect(-w * 0.5, -h * 0.5, w, h, h * 0.5);
+        ctx.fillStyle = color;
+        ctx.fill();
+      } else if (s.kind === 2) {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, s.radius * 1.15, s.radius * 0.68, 0, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, s.radius * 0.8, 0, Math.PI * 2);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1.2, s.radius * 0.16);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+  };
+
+  const resizeCanvas = () => {
+    if (!canvas || !ctx) return;
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    renderBg(window.scrollY);
+  };
+
+  /* Theme toggle (defaults to white) */
   const themeToggle = document.getElementById('theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const syncTheme = () => {
@@ -24,6 +173,7 @@
       const isDark = root.classList.contains('dark');
       try { localStorage.setItem('arnold_v2_theme', isDark ? 'dark' : 'light'); } catch (_) {}
       syncTheme();
+      renderBg(window.scrollY);
     });
   }
 
@@ -93,50 +243,7 @@
     });
   });
 
-  /* Scroll-reactive vector background + inertial smooth scroll */
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const waves = [...document.querySelectorAll('#bg-waves .bg-wave')];
-  const orbit = document.getElementById('bg-orbit');
-  const getMaxScroll = () => Math.max(0, root.scrollHeight - window.innerHeight);
-
-  const renderBg = (scrollY) => {
-    if (!waves.length && !orbit) return;
-    const max = getMaxScroll();
-    const p = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
-
-    for (let i = 0; i < waves.length; i++) {
-      const ptsX = [];
-      const ptsY = [];
-      for (let k = 0; k <= 8; k++) {
-        const x = -80 + k * 200;
-        const slope = (k - 4) * (18 - p * 44);
-        const y = 175 + i * 108 + slope
-          + Math.sin(k * 0.72 + p * Math.PI * 2.6 + i * 0.55) * (34 + Math.sin(p * Math.PI) * 26)
-          + Math.cos(k * 0.38 - p * Math.PI * 1.8 - i * 0.35) * 20;
-        ptsX.push(x);
-        ptsY.push(y);
-      }
-      let d = `M ${ptsX[0]} ${ptsY[0].toFixed(1)}`;
-      for (let k = 1; k < ptsX.length - 1; k++) {
-        const mx = (ptsX[k] + ptsX[k + 1]) / 2;
-        const my = (ptsY[k] + ptsY[k + 1]) / 2;
-        d += ` Q ${ptsX[k]} ${ptsY[k].toFixed(1)}, ${mx} ${my.toFixed(1)}`;
-      }
-      const last = ptsX.length - 1;
-      d += ` T ${ptsX[last]} ${ptsY[last].toFixed(1)}`;
-      waves[i].setAttribute('d', d);
-    }
-
-    if (orbit) {
-      const ox = (1130 - Math.sin(p * Math.PI) * 140).toFixed(1);
-      const oy = (240 + p * 430).toFixed(1);
-      const rot = (p * 195).toFixed(2);
-      const sc = (1 + Math.sin(p * Math.PI) * 0.12).toFixed(3);
-      orbit.setAttribute('transform', `translate(${ox} ${oy}) rotate(${rot}) scale(${sc})`);
-    }
-  };
-
+  /* Inertial smooth scroll + background updates */
   let currentY = window.scrollY;
   let targetY = currentY;
   let running = false;
@@ -204,7 +311,7 @@
 
   window.addEventListener('resize', () => {
     targetY = Math.max(0, Math.min(getMaxScroll(), targetY));
-    renderBg(window.scrollY);
+    resizeCanvas();
   }, { passive: true });
 
   /* Smooth anchor scrolling (including #top) */
@@ -242,7 +349,7 @@
     });
   });
 
-  renderBg(window.scrollY);
+  resizeCanvas();
 
   /* Footer year */
   document.querySelectorAll('[data-year]').forEach((el) => {
