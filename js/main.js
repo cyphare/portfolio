@@ -1,6 +1,32 @@
 (() => {
   'use strict';
 
+  /* Theme toggle (defaults to white) */
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const isDark = root.classList.contains('dark');
+    if (themeToggle) {
+      const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#0E0E0E' : '#FFFFFF');
+    }
+  };
+  syncTheme();
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      const isDark = root.classList.contains('dark');
+      try { localStorage.setItem('arnold_v2_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      syncTheme();
+    });
+  }
+
   /* Mobile menu toggle */
   const menuToggle = document.getElementById('menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
