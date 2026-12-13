@@ -39,7 +39,7 @@ html {
   background: var(--bg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html:not(.js) { scroll-behavior: smooth; }
 }
 html.menu-open { overflow: hidden; }
 body {

@@ -9,23 +9,98 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const ACCENT = [198, 244, 50];
 
-  /* ---------- Nav: scrolled state + progress bar ---------- */
+  const FINE_POINTER_SCROLL = !reduceMotion && finePointer;
+  const getMaxScroll = () => Math.max(0, root.scrollHeight - window.innerHeight);
+
+  /* ---------- Nav: scrolled state + progress bar + inertial smooth scroll ---------- */
   const nav = document.getElementById('nav');
   const progress = document.querySelector('.nav__progress');
+  const getScrollPad = () => (nav ? nav.getBoundingClientRect().height + 12 : 84);
+  const updateNavScroll = (y) => {
+    if (nav) nav.classList.toggle('is-scrolled', y > 12);
+    const max = getMaxScroll();
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+  };
+
+  let currentY = window.scrollY;
+  let targetY = currentY;
+  let scrollLoopRunning = false;
+  let lastScrollTime = 0;
   let scrollTicking = false;
+
+  const scrollTick = (now) => {
+    const dt = Math.min(0.05, (now - lastScrollTime) / 1000 || 0.016);
+    lastScrollTime = now;
+    const max = getMaxScroll();
+    targetY = Math.max(0, Math.min(max, targetY));
+    const diff = targetY - currentY;
+
+    if (Math.abs(diff) > 0.35) {
+      currentY += diff * (1 - Math.exp(-11 * dt));
+      window.scrollTo(0, currentY);
+      updateNavScroll(currentY);
+      requestAnimationFrame(scrollTick);
+    } else {
+      currentY = targetY;
+      window.scrollTo(0, currentY);
+      updateNavScroll(currentY);
+      scrollLoopRunning = false;
+    }
+  };
+
+  const startScrollLoop = () => {
+    if (scrollLoopRunning) return;
+    scrollLoopRunning = true;
+    lastScrollTime = performance.now();
+    requestAnimationFrame(scrollTick);
+  };
+
+  const scrollToY = (dest) => {
+    const clamped = Math.max(0, Math.min(getMaxScroll(), dest));
+    if (FINE_POINTER_SCROLL) {
+      targetY = clamped;
+      startScrollLoop();
+    } else {
+      window.scrollTo({ top: clamped, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  };
+
   const onScroll = () => {
+    if (scrollLoopRunning) return;
+    currentY = targetY = window.scrollY;
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
-      const y = window.scrollY;
-      nav.classList.toggle('is-scrolled', y > 12);
-      const max = root.scrollHeight - window.innerHeight;
-      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      updateNavScroll(window.scrollY);
       scrollTicking = false;
     });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('resize', () => {
+    targetY = Math.max(0, Math.min(getMaxScroll(), targetY));
+    updateNavScroll(window.scrollY);
+  }, { passive: true });
+  updateNavScroll(window.scrollY);
+
+  if (FINE_POINTER_SCROLL) {
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey || e.defaultPrevented || root.classList.contains('menu-open')) return;
+      e.preventDefault();
+      const delta = e.deltaMode === 1 ? e.deltaY * 36
+        : e.deltaMode === 2 ? e.deltaY * window.innerHeight
+        : e.deltaY;
+      targetY = Math.max(0, Math.min(getMaxScroll(), targetY + delta));
+      startScrollLoop();
+    }, { passive: false });
+
+    const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+    window.addEventListener('keydown', (e) => {
+      if (!scrollKeys.has(e.key)) return;
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      scrollLoopRunning = false;
+    });
+  }
 
   /* ---------- Nav: active section ---------- */
   const navLinks = new Map(
@@ -402,7 +477,12 @@
         xpToggle.setAttribute('aria-expanded', String(expanded));
         label.textContent = expanded ? 'Show fewer roles' : `Show all ${total} roles`;
         if (!expanded) {
-          xpToggle.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+          if (FINE_POINTER_SCROLL) {
+            const rect = xpToggle.getBoundingClientRect();
+            scrollToY(rect.top + window.scrollY - (window.innerHeight - rect.height) / 2);
+          } else {
+            xpToggle.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
         }
       });
     }
@@ -448,6 +528,36 @@
       if (labelEl) labelEl.textContent = message;
       if (live) live.textContent = copied ? 'Email address copied to clipboard' : 'Could not copy the email address';
       setTimeout(() => { if (labelEl) labelEl.textContent = original; }, 1800);
+    });
+  });
+
+  /* ---------- Smooth anchor scrolling (including #top) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      const destEl = href === '#top' ? null : document.querySelector(href);
+      if (href !== '#top' && !destEl) return;
+
+      e.preventDefault();
+      const dest = href === '#top'
+        ? 0
+        : destEl.getBoundingClientRect().top + window.scrollY - getScrollPad();
+
+      if (href === '#top') {
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } else {
+        history.pushState(null, '', href);
+      }
+
+      if (destEl && href === '#main') {
+        destEl.setAttribute('tabindex', '-1');
+        destEl.focus({ preventScroll: true });
+      }
+
+      scrollToY(dest);
     });
   });
 
